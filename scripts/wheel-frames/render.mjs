@@ -1,16 +1,3 @@
-// Renders the How it works wheel (wheel3d.js) into public/wheel/000.webp ...
-// in a headless browser. Only needed when the wheel itself changes; the
-// frames are committed.
-//
-// three and playwright are not project dependencies, so install them just
-// for the run (Playwright's Chromium too, if it isn't already there):
-//
-//   npm i --no-save three playwright
-//   npx playwright install chromium
-//   node scripts/wheel-frames/render.mjs                 all frames
-//   node scripts/wheel-frames/render.mjs preview 0,0.62  PNG stills of t
-//
-// The frame count and size must match WHEEL_FRAMES in src/App.jsx.
 import { chromium } from 'playwright'
 import http from 'node:http'
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
@@ -26,8 +13,6 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
 const OUT = path.join(ROOT, 'public/wheel')
 
-// A bare static server over the project, so the page can import three
-// straight out of node_modules.
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript' }
 const server = http.createServer(async (req, res) => {
   try {
@@ -42,7 +27,6 @@ const server = http.createServer(async (req, res) => {
   }
 }).listen(0)
 
-// Software WebGL, so it runs the same with or without a GPU.
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const page = await browser.newPage()
 page.on('pageerror', (e) => console.error('[page]', e))

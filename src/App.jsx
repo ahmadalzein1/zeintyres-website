@@ -34,17 +34,12 @@ import logoLight from './assets/lightmode.png'
 import shopPhoto from './assets/download.jpg'
 import ownerPhoto from './assets/owner.png'
 
-// Single source of truth for the shop's phone number. It used to be spelled
-// out in five places, which is how the displayed number and the dialled one
-// drifted apart.
 const PHONE = {
-  local: '70 428 165',        // as shown to visitors
-  intl: '+961 70 428 165',    // international, for the WhatsApp row
-  e164: '96170428165',        // digits only, for tel: and wa.me
+  local: '70 428 165',
+  intl: '+961 70 428 165',
+  e164: '96170428165',
 }
 
-// Real reviews left on the shop's Google listing, copied verbatim. The Arabic
-// wording is a translation of the same review, the way Google shows one.
 const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=17945674084077065066'
 
 const REVIEWS = [
@@ -69,38 +64,31 @@ const REVIEWS = [
 ]
 
 const EMAIL = {
-  info: 'info@zeintyres.com',        // general enquiries
-  support: 'support@zeintyres.com',  // after-sales / help
+  info: 'info@zeintyres.com',
+  support: 'support@zeintyres.com',
 }
 
-// The owner, for the About page. Years of experience are worked out from
-// `since`, so the number stays right without anyone editing it each year.
 const OWNER = {
   since: 2009,
   instagram: 'https://www.instagram.com/abdelkarim.elzein/',
   facebook: 'https://www.facebook.com/abdul.karim.a.el.zein',
 }
 
-// The site is three documents built from this one App: index.html is the
-// home page, about/index.html the owner's page and privacy/index.html the
-// app's privacy policy. A folder with its own index.html serves at /about/
-// (or /privacy/) on any static host, with no rewrite rules.
 const HOME_URL = import.meta.env.BASE_URL
 const ABOUT_URL = `${HOME_URL}about/`
 const PRIVACY_URL = `${HOME_URL}privacy/`
+const TERMS_URL = `${HOME_URL}terms/`
 const IS_ABOUT = /\/about(\/|\/index\.html)?$/.test(window.location.pathname)
 const IS_PRIVACY = /\/privacy(\/|\/index\.html)?$/.test(window.location.pathname)
-// Any page that isn't the home page: links point home instead of #anchors.
-const IS_SUBPAGE = IS_ABOUT || IS_PRIVACY
+const IS_TERMS = /\/terms(\/|\/index\.html)?$/.test(window.location.pathname)
+const IS_SUBPAGE = IS_ABOUT || IS_PRIVACY || IS_TERMS
 
-// Facebook Logo Component
 const FacebookLogo = ({ size = 40 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
   </svg>
 )
 
-// Instagram Logo Component
 const InstagramLogo = ({ size = 40 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" strokeWidth="2">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
@@ -109,20 +97,18 @@ const InstagramLogo = ({ size = 40 }) => (
   </svg>
 )
 
-// TikTok Logo Component
 const TikTokLogo = ({ size = 40 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
     <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1 0-5.18c.27 0 .52.04.77.12v-3.2a5.8 5.8 0 0 0-.77-.05A5.72 5.72 0 0 0 4.14 15.3 5.72 5.72 0 0 0 9.86 21a5.72 5.72 0 0 0 5.72-5.72V9.01a7.35 7.35 0 0 0 4.28 1.37V7.3a4.28 4.28 0 0 1-3.26-1.48z"/>
   </svg>
 )
 
-// Translations
 const translations = {
   en: {
     welcome: 'Welcome to',
-    tagline: 'Your Trusted Tire Solution in Amchit, Lebanon',
+    tagline: 'Tyres, rims and wheel alignment in Amchit, Lebanon',
     description: 'Professional tire sales, repairs, maintenance & wheel alignment.',
-    hours24: 'Open 24/7 • Always Ready to Serve You',
+    hours24: 'Open 24/7, every day of the year',
     location: 'Facing McDonald\'s, Amchit, Lebanon',
     liveNow: 'Open now · 24/7',
     servicesEyebrow: 'What we do',
@@ -141,9 +127,8 @@ const translations = {
     roadsideService: '24/7 SOS Roadside Service',
     weComeToYou: 'Stuck on the road? Call us, day or night',
     ourServices: 'Our Services',
-    servicesDesc: 'Comprehensive tire and automotive solutions',
-    // [Bracketed] words are drawn in the brand colour.
-    statement: 'Tyres, rims and alignment [done right] — day or night, [every day of the year], right here in Amchit.',
+    servicesDesc: 'Tyres, rims and alignment under one roof',
+    statement: 'Tyres, rims and alignment [done right], day or night, [every day of the year], right here in Amchit.',
     statHours: 'hours a day',
     statDays: 'days a week',
     statServices: 'services under one roof',
@@ -182,20 +167,20 @@ const translations = {
       { title: 'Back on the road', text: 'Fitted, tightened and pressure-checked, so you drive away safe.' },
     ],
     tireSales: 'Tire Sales',
-    tireSalesDesc: 'Wide selection of premium tires for all vehicle types and budgets.',
+    tireSalesDesc: 'New and used tyres in many sizes and brands, for every budget.',
     tireRepairs: 'Tire Repairs',
-    tireRepairsDesc: 'Professional puncture repairs and tire restoration services.',
+    tireRepairsDesc: 'Puncture repairs and patching, so you can get back on the road.',
     maintenance: 'Maintenance',
-    maintenanceDesc: 'Regular maintenance to keep your tires in perfect condition.',
+    maintenanceDesc: 'Pressure checks and tyre rotation to make your tyres last longer.',
     wheelAlignment: 'Wheel Alignment',
-    wheelAlignmentDesc: 'Precision wheel alignment for optimal performance and safety.',
+    wheelAlignmentDesc: 'Alignment so your car drives straight and your tyres wear evenly.',
     rimSales: 'Rim Sales',
-    rimSalesDesc: 'Quality alloy and steel rims in a wide range of sizes and styles.',
+    rimSalesDesc: 'Alloy and steel rims in many sizes and styles.',
     rimRepairs: 'Rim Repairs',
     rimRepairsDesc: 'Straightening, welding and refinishing for bent or damaged rims.',
     ourShop: 'Our Shop',
-    shopDesc: 'Quality service and professional expertise',
-    professionalSetup: 'Professional Setup',
+    shopDesc: 'Inside our workshop in Amchit',
+    professionalSetup: 'Our workshop',
     customerReviews: 'Customer Reviews',
     reviewsDesc: 'What our customers say on Google',
     seeAllReviews: 'Read all our reviews on Google →',
@@ -211,7 +196,7 @@ const translations = {
     hoursLabel: 'Hours',
     ambitLabel: 'Amchit, Lebanon Facing McDonald\'s',
     followUs: 'Follow Us',
-    socialDesc: 'Stay connected on social media',
+    socialDesc: 'Follow us on Facebook, Instagram and TikTok',
     facebook: 'Facebook',
     instagram: 'Instagram',
     tiktok: 'TikTok',
@@ -227,15 +212,14 @@ const translations = {
     closeMenu: 'Close menu',
     darkModeLabel: 'Switch to dark mode',
     lightModeLabel: 'Switch to light mode',
-    // Get the app (src/AppPromo.jsx)
     appHeroLink: 'Get the Zein Tyres app',
     appEyebrow: 'The Zein Tyres app',
-    appTitleA: 'Your tyre shop,',
-    appTitleB: 'in your pocket.',
-    appDesc: 'Send an SOS, book a service, or order tyres, rims, oils and batteries — any time, from anywhere in Lebanon.',
+    appTitleA: 'Roadside help, bookings',
+    appTitleB: 'and tyres on your phone.',
+    appDesc: 'Send an SOS, book a service, or order tyres, rims, oils and batteries, any time, from anywhere in Lebanon.',
     appFeatures: [
       { title: 'SOS in one tap', text: 'Every technician is alerted at once. Watch yours arrive on the map.' },
-      { title: 'Book a service 24/7', text: 'Pick a time that suits you — we’re open around the clock.' },
+      { title: 'Book a service 24/7', text: 'Pick any time. We’re open around the clock.' },
       { title: 'Tyres, rims, oils & batteries', text: 'Free pickup at the shop, or free delivery anywhere in Lebanon.' },
       { title: 'Safe card payment', text: 'Visa and Mastercard, processed securely. We never see your card.' },
     ],
@@ -245,9 +229,6 @@ const translations = {
     appScanTitle: 'Scan to download',
     appScanText: 'Point your phone’s camera at the code.',
     privacyLink: 'Privacy Policy',
-    // The Zein Tyres app's privacy policy. This is the ONLY copy: the app
-    // opens this page (mobileApp/src/lib/legal.ts), and so do the App Store
-    // and Google Play listings, so an edit here reaches all three.
     privacy: {
       eyebrow: 'Zein Tyres app',
       title: 'Privacy Policy',
@@ -255,7 +236,7 @@ const translations = {
       sections: [
         {
           heading: '1. Information We Collect',
-          body: 'We collect the details you give us — such as your name, email, phone number, delivery address and vehicle information — and information created as you use the app, like orders and service bookings.',
+          body: 'We collect the details you give us (such as your name, email, phone number, delivery address and vehicle information) and information created as you use the app, like orders and service bookings.',
         },
         {
           heading: '2. How We Use It',
@@ -289,12 +270,63 @@ const translations = {
       deleteWhat: 'Your account, profile, photo and saved cars are deleted straight away. Records of past orders, payments and bookings are kept for our accounts, without your name, phone number, notes or exact location.',
       deleteNoApp: 'Can’t use the app? Contact us on WhatsApp or by email from the phone number or email on your account, and we’ll delete it for you.',
     },
+    termsLink: 'Terms of Service',
+    terms: {
+      eyebrow: 'Zein Tyres app',
+      title: 'Terms of Service',
+      lede: 'The rules for using the Zein Tyres app and the services you book through it.',
+      updated: 'Last updated: November 25, 2026',
+      sections: [
+        {
+          heading: '1. About These Terms',
+          body: 'The Zein Tyres app is run by Zein Tyres Establishment in Amchit, Lebanon (“we”, “us”). By creating an account or using the app, you agree to these terms and to our Privacy Policy. If you don’t agree, please don’t use the app.',
+        },
+        {
+          heading: '2. Your Account',
+          body: 'You can sign in with Apple, Google, a phone number or an email address. Keep that sign-in secure, because you are responsible for what happens on your account. Give accurate details, especially your phone number, because technicians and delivery drivers use it to reach you. Technician accounts are for Zein Tyres staff and are set up by us. You can delete your account at any time from Profile → Delete Account.',
+        },
+        {
+          heading: '3. Roadside SOS',
+          body: 'An SOS alerts our available technicians, and the first one to accept comes to the location your phone shares. Arrival times are estimates that depend on distance, traffic and who is free, and we can’t promise a technician will be available at every moment. In an accident with injuries or any medical emergency, call the emergency services first (Red Cross 140, Internal Security Forces 112, Civil Defense 125). The technician sets the price of an SOS job on site and you pay it in person. Signed-in customers get the SOS discount shown in the app when they send the SOS. If you no longer need help, cancel the SOS in the app straight away.',
+        },
+        {
+          heading: '4. Service Bookings',
+          body: 'A booking is a request for a time slot, and it is confirmed when a technician accepts it. The final price depends on the work done; it is set when the job is finished and paid in person. You can cancel a booking in the app before its appointment time. If you can’t make it, please cancel so the slot can go to someone else.',
+        },
+        {
+          heading: '5. Store Orders and Payment',
+          body: 'Prices are in US dollars and are shown before you pay. Card payments are processed by our payment provider, areeba; we never see or store your full card number. An order is confirmed once the payment goes through. Stock is limited. If we can’t fulfil an order, we will cancel it and refund your card. You can pick your order up at the shop or have it delivered within Lebanon; delivery times are estimates, and any delivery fee is shown before you pay.',
+        },
+        {
+          heading: '6. Problems and Refunds',
+          body: 'If something is wrong with an order or a job, contact us and we will work it out with you. Refunds for card payments go back to the card you paid with; how long they take to appear depends on your bank.',
+        },
+        {
+          heading: '7. Acceptable Use',
+          body: 'Don’t misuse the app. That includes sending false SOS requests, making fake bookings or orders, being abusive to technicians or staff, and trying to break or get around the app’s security. We may suspend or delete accounts that do.',
+        },
+        {
+          heading: '8. Changes',
+          body: 'We may change, pause or stop parts of the app, and update prices, products and these terms. When we change these terms, we update the date at the top of this page. Using the app after a change means you accept the updated terms.',
+        },
+        {
+          heading: '9. Liability',
+          body: 'The app is provided “as is”. To the extent Lebanese law allows, we are not liable for indirect losses (such as lost time or income) from using the app or from a delay in a technician reaching you. Nothing in these terms limits any right you have under Lebanese consumer protection law.',
+        },
+        {
+          heading: '10. Governing Law',
+          body: 'These terms are governed by the laws of Lebanon.',
+        },
+      ],
+      contactHeading: '11. Contact',
+      contactBody: 'Questions about these terms? Contact Zein Tyres:',
+    },
   },
   ar: {
     welcome: 'أهلا و سهلا ب',
-    tagline: 'محلك الموثوق للإطارات في عمشيت، لبنان',
+    tagline: 'إطارات وجنوط وضبط عجلات في عمشيت، لبنان',
     description: 'بيع وإصلاح وصيانة إطارات وضبط عجلات احترافي.',
-    hours24: 'مفتوح 24/7 • جاهز دائماً لخدمتك',
+    hours24: 'مفتوح 24/7، كل أيام السنة',
     location: 'مقابل ماكدونالدز، عمشيت، لبنان',
     liveNow: 'مفتوح الآن · 24/7',
     servicesEyebrow: 'ماذا نقدم',
@@ -313,8 +345,8 @@ const translations = {
     roadsideService: 'خدمة طوارئ على الطريق 24/7',
     weComeToYou: 'عالق على الطريق؟ اتصل بنا ليلاً أو نهاراً',
     ourServices: 'خدماتنا',
-    servicesDesc: 'حلول شاملة للإطارات والسيارات',
-    statement: 'إطارات وجنوط وضبط عجلات [بإتقان] — ليلاً أو نهاراً، [كل أيام السنة]، هنا في عمشيت.',
+    servicesDesc: 'إطارات وجنوط وضبط عجلات في مكان واحد',
+    statement: 'إطارات وجنوط وضبط عجلات [بإتقان]، ليلاً أو نهاراً، [كل أيام السنة]، هنا في عمشيت.',
     statHours: 'ساعة في اليوم',
     statDays: 'أيام في الأسبوع',
     statServices: 'خدمات تحت سقف واحد',
@@ -353,20 +385,20 @@ const translations = {
       { title: 'انطلق بأمان', text: 'نركّب ونشدّ ونتأكد من الضغط، لتعود إلى الطريق بأمان.' },
     ],
     tireSales: 'بيع الإطارات',
-    tireSalesDesc: 'تشكيلة واسعة من الإطارات عالية الجودة لجميع أنواع السيارات والميزانيات.',
+    tireSalesDesc: 'إطارات جديدة ومستعملة بمقاسات وماركات متعددة، لكل الميزانيات.',
     tireRepairs: 'إصلاح الإطارات',
-    tireRepairsDesc: 'إصلاح احترافي للثقوب وتجديد الإطارات.',
+    tireRepairsDesc: 'إصلاح الثقوب وترقيع الإطارات لتعود إلى الطريق.',
     maintenance: 'الصيانة',
-    maintenanceDesc: 'صيانة دورية للحفاظ على إطاراتك في أفضل حالة.',
+    maintenanceDesc: 'فحص الضغط وتبديل مواقع الإطارات لتدوم أطول.',
     wheelAlignment: 'ضبط العجلات',
-    wheelAlignmentDesc: 'ضبط دقيق للعجلات لأداء وسلامة أفضل.',
+    wheelAlignmentDesc: 'ضبط العجلات لتسير سيارتك باستقامة وتتآكل الإطارات بالتساوي.',
     rimSales: 'بيع الجنوط',
-    rimSalesDesc: 'جنوط ألمنيوم وحديد عالية الجودة بمقاسات وأشكال متنوعة.',
+    rimSalesDesc: 'جنوط ألمنيوم وحديد بمقاسات وأشكال متنوعة.',
     rimRepairs: 'إصلاح الجنوط',
     rimRepairsDesc: 'تعديل ولحام وتلميع الجنوط المعوجة أو المتضررة.',
     ourShop: 'متجرنا',
-    shopDesc: 'خدمة عالية الجودة وخبرة احترافية',
-    professionalSetup: 'إعداد احترافي',
+    shopDesc: 'داخل ورشتنا في عمشيت',
+    professionalSetup: 'ورشتنا',
     customerReviews: 'تقييمات العملاء',
     reviewsDesc: 'ما يقوله عملاؤنا على جوجل',
     seeAllReviews: '← اقرأ كل التقييمات على جوجل',
@@ -382,7 +414,7 @@ const translations = {
     hoursLabel: 'ساعات العمل',
     ambitLabel: 'عمشيت، لبنان مقابل ماكدونالد',
     followUs: 'تابعنا',
-    socialDesc: 'ابق متصلاً معنا على وسائل التواصل الاجتماعي',
+    socialDesc: 'تابعنا على فيسبوك وإنستغرام وتيك توك',
     facebook: 'فيسبوك',
     instagram: 'إنستجرام',
     tiktok: 'تيك توك',
@@ -400,12 +432,12 @@ const translations = {
     lightModeLabel: 'التبديل إلى الوضع النهاري',
     appHeroLink: 'حمّل تطبيق زين تايرز',
     appEyebrow: 'تطبيق زين تايرز',
-    appTitleA: 'محل الإطارات،',
-    appTitleB: 'في جيبك.',
-    appDesc: 'اطلب النجدة، احجز خدمة، أو اطلب الإطارات والجنوط والزيوت والبطاريات — في أي وقت ومن أي مكان في لبنان.',
+    appTitleA: 'نجدة على الطريق وحجوزات',
+    appTitleB: 'وإطارات على هاتفك.',
+    appDesc: 'اطلب النجدة، احجز خدمة، أو اطلب الإطارات والجنوط والزيوت والبطاريات، في أي وقت ومن أي مكان في لبنان.',
     appFeatures: [
       { title: 'نجدة بلمسة واحدة', text: 'ننبّه كل الفنيين في الوقت نفسه، وتتابع وصول فنيّك على الخريطة.' },
-      { title: 'احجز خدمة 24/7', text: 'اختر الوقت الذي يناسبك — نحن مفتوحون على مدار الساعة.' },
+      { title: 'احجز خدمة 24/7', text: 'اختر أي وقت. نحن مفتوحون على مدار الساعة.' },
       { title: 'إطارات، جنوط، زيوت وبطاريات', text: 'استلام مجاني من المحل، أو توصيل مجاني إلى أي مكان في لبنان.' },
       { title: 'دفع آمن بالبطاقة', text: 'فيزا وماستركارد بمعالجة آمنة. لا نرى بيانات بطاقتك أبداً.' },
     ],
@@ -422,7 +454,7 @@ const translations = {
       sections: [
         {
           heading: '1. المعلومات التي نجمعها',
-          body: 'نجمع المعلومات التي تقدّمها لنا — مثل اسمك وبريدك الإلكتروني ورقم هاتفك وعنوان التوصيل ومعلومات سيارتك — والمعلومات التي تنشأ أثناء استخدامك للتطبيق، مثل الطلبات وحجوزات الخدمة.',
+          body: 'نجمع المعلومات التي تقدّمها لنا (مثل اسمك وبريدك الإلكتروني ورقم هاتفك وعنوان التوصيل ومعلومات سيارتك) والمعلومات التي تنشأ أثناء استخدامك للتطبيق، مثل الطلبات وحجوزات الخدمة.',
         },
         {
           heading: '2. كيف نستخدمها',
@@ -456,21 +488,61 @@ const translations = {
       deleteWhat: 'يُحذف حسابك وملفك الشخصي وصورتك وسياراتك المحفوظة فوراً. ونحتفظ بسجلات الطلبات والمدفوعات والحجوزات السابقة لأغراض المحاسبة، من دون اسمك أو رقم هاتفك أو ملاحظاتك أو موقعك الدقيق.',
       deleteNoApp: 'لا يمكنك استخدام التطبيق؟ تواصل معنا عبر واتساب أو البريد الإلكتروني من رقم الهاتف أو البريد المسجّل في حسابك، وسنحذفه لك.',
     },
+    termsLink: 'شروط الخدمة',
+    terms: {
+      eyebrow: 'تطبيق زين تايرز',
+      title: 'شروط الخدمة',
+      lede: 'قواعد استخدام تطبيق زين تايرز والخدمات التي تحجزها من خلاله.',
+      updated: 'آخر تحديث: 25 تشرين الثاني 2026',
+      sections: [
+        {
+          heading: '1. حول هذه الشروط',
+          body: 'تطبيق زين تايرز تديره مؤسسة زين تايرز في عمشيت، لبنان («نحن»). بإنشائك حساباً أو استخدامك للتطبيق، فإنك توافق على هذه الشروط وعلى سياسة الخصوصية الخاصة بنا. إذا كنت لا توافق عليها، يُرجى عدم استخدام التطبيق.',
+        },
+        {
+          heading: '2. حسابك',
+          body: 'يمكنك تسجيل الدخول عبر Apple أو Google أو رقم الهاتف أو البريد الإلكتروني. حافظ على أمان وسيلة تسجيل الدخول، فأنت مسؤول عمّا يحدث في حسابك. قدّم معلومات صحيحة، خاصة رقم هاتفك، لأن الفنيين وسائقي التوصيل يستخدمونه للتواصل معك. حسابات الفنيين مخصّصة لموظفي زين تايرز ونحن من يُنشئها. يمكنك حذف حسابك في أي وقت من الملف الشخصي ← حذف الحساب.',
+        },
+        {
+          heading: '3. طلب المساعدة على الطريق (SOS)',
+          body: 'يُرسل طلب SOS تنبيهاً إلى فنيّينا المتاحين، ويأتي أول من يقبله إلى الموقع الذي يشاركه هاتفك. أوقات الوصول تقديرية وتعتمد على المسافة وحركة السير وتوفّر الفنيين، ولا يمكننا ضمان توفّر فنيّ في كل لحظة. في حال وقوع حادث مع إصابات أو أي حالة طبية طارئة، اتصل أولاً بخدمات الطوارئ (الصليب الأحمر 140، قوى الأمن الداخلي 112، الدفاع المدني 125). يحدّد الفني سعر خدمة SOS في الموقع وتدفعه له مباشرة. يحصل العملاء المسجّلون على خصم SOS المعروض في التطبيق عند إرسال الطلب. إذا لم تعد بحاجة إلى المساعدة، ألغِ الطلب من التطبيق فوراً.',
+        },
+        {
+          heading: '4. حجوزات الخدمة',
+          body: 'الحجز هو طلب لموعد محدّد، ويُؤكَّد عندما يقبله أحد الفنيين. يعتمد السعر النهائي على العمل المُنجَز، ويُحدَّد عند انتهاء العمل ويُدفع مباشرة. يمكنك إلغاء الحجز من التطبيق قبل موعده. إذا لم تتمكّن من الحضور، يُرجى الإلغاء ليُتاح الموعد لشخص آخر.',
+        },
+        {
+          heading: '5. طلبات المتجر والدفع',
+          body: 'الأسعار بالدولار الأميركي وتُعرض قبل الدفع. تتمّ معالجة الدفع بالبطاقة عبر مزوّد الدفع لدينا، areeba، ولا نرى رقم بطاقتك الكامل ولا نخزّنه. يُؤكَّد الطلب عند نجاح الدفع. الكميات محدودة، وإذا تعذّر علينا تنفيذ طلب ما، نلغيه ونعيد المبلغ إلى بطاقتك. يمكنك استلام طلبك من المحل أو توصيله داخل لبنان؛ أوقات التوصيل تقديرية، وأي رسوم توصيل تُعرض قبل الدفع.',
+        },
+        {
+          heading: '6. المشاكل واسترداد المبالغ',
+          body: 'إذا كانت هناك مشكلة في طلب أو في عمل منجز، تواصل معنا وسنعالجها معك. تُعاد المبالغ المدفوعة بالبطاقة إلى البطاقة نفسها، وتعتمد مدة ظهورها على مصرفك.',
+        },
+        {
+          heading: '7. الاستخدام المقبول',
+          body: 'لا تُسئ استخدام التطبيق، ويشمل ذلك إرسال طلبات SOS كاذبة، أو إجراء حجوزات أو طلبات وهمية، أو الإساءة إلى الفنيين أو الموظفين، أو محاولة اختراق أمان التطبيق أو الالتفاف عليه. قد نعلّق أو نحذف الحسابات التي تقوم بذلك.',
+        },
+        {
+          heading: '8. التغييرات',
+          body: 'قد نغيّر أجزاء من التطبيق أو نوقفها مؤقتاً أو نهائياً، وقد نحدّث الأسعار والمنتجات وهذه الشروط. عند تغيير هذه الشروط، نحدّث التاريخ في أعلى هذه الصفحة. استمرارك في استخدام التطبيق بعد التغيير يعني قبولك للشروط المحدّثة.',
+        },
+        {
+          heading: '9. المسؤولية',
+          body: 'يُقدَّم التطبيق «كما هو». وبالقدر الذي يسمح به القانون اللبناني، لا نتحمّل المسؤولية عن الخسائر غير المباشرة (مثل الوقت أو الدخل الضائع) الناتجة عن استخدام التطبيق أو عن تأخّر وصول الفني إليك. لا شيء في هذه الشروط يحدّ من أي حق لك بموجب قانون حماية المستهلك اللبناني.',
+        },
+        {
+          heading: '10. القانون المطبّق',
+          body: 'تخضع هذه الشروط لقوانين لبنان.',
+        },
+      ],
+      contactHeading: '11. التواصل',
+      contactBody: 'لأي أسئلة حول هذه الشروط، تواصل مع زين تايرز:',
+    },
   }
 }
 
-// Reversible reveal-on-scroll, in the spirit of GSAP's "play / reverse".
-// A [data-reveal] element plays in when its top rises past SHOW_LINE and plays
-// back out when scrolling up drops it below HIDE_LINE; the gap between the two
-// stops it flickering if you park the page right on the line. Elements that
-// leave through the top stay shown, so scrolling up finds them already there.
-//
-// Everything runs on the Web Animations API rather than CSS classes because
-// every transition starts from the element's *current* computed state: reverse
-// mid-reveal and it turns around from where it is instead of snapping.
-// Elements that cross together - a row of cards - cascade in DOM order on the
-// way in and in reverse order on the way out.
-const SHOW_LINE = 0.88 // fraction of the viewport height, from the top
+const SHOW_LINE = 0.88
 const HIDE_LINE = 0.94
 const SHOW_MS = 900
 const HIDE_MS = 450
@@ -478,8 +550,6 @@ const SHOW_STAGGER_MS = 90
 const HIDE_STAGGER_MS = 50
 const MAX_STAGGER_STEPS = 5
 
-// Hidden pose per data-reveal variant. Horizontal ones take the text
-// direction so "start" always comes from the reading side.
 const REVEAL_FROM = {
   up: () => ({ opacity: 0, translate: '0 2rem' }),
   zoom: () => ({ opacity: 0, scale: '0.94' }),
@@ -487,20 +557,15 @@ const REVEAL_FROM = {
   end: (dir) => ({ opacity: 0, translate: `${2 * dir}rem 0` }),
 }
 
-// Resting value for each animated property.
 const AT_REST = { opacity: '1', translate: '0px 0px', scale: '1', rotate: '0deg' }
 
-// Secondary beats that land just after their card does, and leave with it.
 const POP = { opacity: 0, scale: '0.4', rotate: '-25deg' }
 const REVEAL_BEATS = [
   { selector: ':scope > .eyebrow', pseudoElement: '::before', from: { scale: '0 1' }, delay: 200, duration: 800, easing: 'out' },
   { selector: ':scope > .service-icon, :scope > .info-icon, :scope > .contact-icon', from: POP, delay: 200, duration: 700, easing: 'spring' },
-  // No opacity on stars: the empty ones rest at 0.45, not 1.
   { selector: ':scope .stars > .star-icon', from: { scale: '0', rotate: '-25deg' }, delay: 250, step: 60, duration: 500, easing: 'spring' },
 ]
 
-// Preferences survive a reload. Storage can throw (private mode, blocked
-// cookies), in which case the site just falls back to its defaults.
 const readPref = (key) => {
   try {
     return localStorage.getItem(key)
@@ -513,14 +578,9 @@ const writePref = (key, value) => {
   try {
     localStorage.setItem(key, value)
   } catch {
-    // Not persisted; the choice still applies for this visit.
   }
 }
 
-// Inertial wheel scrolling. Touch keeps the phone's native scrolling, and
-// Lenis itself drops to 1:1 scrolling under prefers-reduced-motion. Anchor
-// links go through it too, and it honours each section's scroll-margin-top,
-// so they still stop below the fixed navbar.
 function useSmoothScroll(paused) {
   const lenisRef = useRef(null)
 
@@ -541,8 +601,6 @@ function useSmoothScroll(paused) {
   }, [paused])
 }
 
-// A soft glow that follows the pointer across [data-spotlight] cards. It only
-// writes two CSS variables; the glow itself is drawn in App.css.
 function useSpotlight() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover)').matches) return
@@ -558,7 +616,6 @@ function useSpotlight() {
   }, [])
 }
 
-// Which section is under the middle of the screen, for the nav highlight.
 function useActiveSection(ids) {
   const [active, setActive] = useState(null)
   const key = ids.join(',')
@@ -575,7 +632,6 @@ function useActiveSection(ids) {
     )
     sections.forEach((section) => observer.observe(section))
 
-    // Above the first section there is nothing to highlight.
     const first = sections[0]
     const onScroll = () => {
       if (first && first.getBoundingClientRect().top > window.innerHeight * 0.5) setActive(null)
@@ -596,14 +652,8 @@ function useScrollReveal() {
 
     const root = document.documentElement
     const rootStyle = getComputedStyle(root)
-    // Read when each animation starts, not once up front: on a first visit
-    // Safari runs this before App.css has arrived, the variables come back
-    // empty, and animate() throws on an empty easing - which left cards and
-    // icons stuck hidden until a reload.
     const easing = (name) =>
       name === 'in'
-        // Exits accelerate away but must start moving at once, or a quick
-        // reverse feels like it lagged.
         ? 'cubic-bezier(0.4, 0, 1, 1)'
         : rootStyle.getPropertyValue(`--ease-${name}`).trim() || 'ease-out'
 
@@ -611,9 +661,6 @@ function useScrollReveal() {
     const shown = new Map()
     const running = new Map()
 
-    // Animate from wherever the element is right now to `to`. A transition
-    // to the resting pose drops itself when done, so a settled element is back
-    // on its own CSS; a transition to hidden holds (fill) until replaced.
     const animateTo = (el, to, timing, pseudoElement) => {
       const now = getComputedStyle(el, pseudoElement)
       const from = Object.fromEntries(Object.keys(to).map((prop) => [prop, now[prop]]))
@@ -665,8 +712,6 @@ function useScrollReveal() {
         if (next === was) continue
 
         shown.set(el, next)
-        // Nothing to watch off-screen, or on the first pass for anything not
-        // already on its way in - just set the pose.
         const offscreen = bottom <= 0 || top >= vh
         if (offscreen || (was === undefined && !next)) play(el, next, 0, true)
         else (next ? entering : leaving).push(el)
@@ -681,16 +726,10 @@ function useScrollReveal() {
     }
 
     update()
-    // From here the animations own visibility; drop the CSS pre-hide.
     root.setAttribute('data-reveal-ready', '')
-    // Capture, so scrolling inside a box (the reviews list) counts too - its
-    // scroll events don't bubble up to window, and a card scrolled into view
-    // there would otherwise stay hidden until the page itself moved.
     window.addEventListener('scroll', schedule, { capture: true, passive: true })
     window.addEventListener('resize', schedule)
 
-    // Switching language flips the text direction; anything still waiting
-    // off-screen has to be re-posed on the new reading side.
     const dirWatch = new MutationObserver(() => {
       shown.forEach((isShown, el) => {
         if (!isShown) play(el, false, 0, true)
@@ -709,16 +748,10 @@ function useScrollReveal() {
   }, [])
 }
 
-// How it works has no nav link, but listing it stops Services staying
-// highlighted while you scroll through it.
 const SECTION_IDS = ['services', 'how-it-works', 'gallery', 'testimonials', 'contact', 'social']
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Runs a state change inside a View Transition, so the page morphs into its
-// new state instead of snapping. `kind` sits on <html> as data-vt while it
-// runs, for App.css to style that kind of transition. Browsers without the
-// API, and reduced motion, just get the change.
 let currentTransition = null
 
 function withViewTransition(kind, update, onReady) {
@@ -728,19 +761,14 @@ function withViewTransition(kind, update, onReady) {
   }
   const root = document.documentElement
   root.dataset.vt = kind
-  // flushSync so the new state - including the layout effects that set the
-  // theme and direction on <html> - is in the DOM before the snapshot.
   const transition = document.startViewTransition(() => flushSync(update))
   currentTransition = transition
   if (onReady) transition.ready.then(onReady).catch(() => {})
   transition.finished.finally(() => {
-    // A quick second click starts a new transition; leave its kind alone.
     if (currentTransition === transition) delete root.dataset.vt
   })
 }
 
-// "Plain [accent] words" -> one entry per word, each a list of parts, for
-// the scroll-lit statement. A word can straddle a bracket ("year],").
 const toWords = (text) => {
   let accent = false
   return text.split(/\s+/).filter(Boolean).map((token) =>
@@ -753,12 +781,9 @@ const toWords = (text) => {
   )
 }
 
-// A headline whose words light up one after another as it scrolls through
-// the screen. Each word gets its own slice of the scroll range here; the
-// animation itself is in App.css. Unsupported browsers show it fully lit.
-const LIT_FROM = 5  // % of the cover range where the first word starts
-const LIT_SPAN = 35 // % of the cover range the whole sentence takes
-const LIT_WORD = 8  // % of the cover range one word takes to light
+const LIT_FROM = 5
+const LIT_SPAN = 35
+const LIT_WORD = 8
 
 function ScrollLitText({ text, className }) {
   const words = toWords(text)
@@ -781,8 +806,6 @@ function ScrollLitText({ text, className }) {
   )
 }
 
-// Counts up from 0 the first time it scrolls into view. Screen readers get
-// the real number straight away; the ticking copy is decoration.
 function CountUp({ to, suffix = '', duration = 1600 }) {
   const ref = useRef(null)
   const [value, setValue] = useState(() => (prefersReducedMotion() ? to : 0))
@@ -797,7 +820,6 @@ function CountUp({ to, suffix = '', duration = 1600 }) {
         const start = performance.now()
         const tick = (now) => {
           const p = Math.min((now - start) / duration, 1)
-          // Expo-out, to match --ease-out: races up, then settles.
           setValue(p === 1 ? to : Math.round(to * (1 - 2 ** (-10 * p))))
           if (p < 1) frame = requestAnimationFrame(tick)
         }
@@ -820,12 +842,6 @@ function CountUp({ to, suffix = '', duration = 1600 }) {
   )
 }
 
-// The wheel in How it works: a 3D wheel rendered ahead of time into a
-// sequence of frames (public/wheel/, made by scripts/wheel-frames/), flipped
-// through on a canvas as you scroll - the way product pages show an object
-// turning. Being i/(count-1) of the way through the pinned track shows frame
-// i, in step with the CSS that plays the steps. Unpinned (reduced motion,
-// short screens, no scroll timelines) it just shows the poster frame.
 const WHEEL_FRAMES = { count: 96, width: 800, height: 667, poster: 90 }
 const wheelFrameUrl = (i) => `${import.meta.env.BASE_URL}wheel/${String(i).padStart(3, '0')}.webp`
 
@@ -846,8 +862,6 @@ function WheelFrames() {
     const wanted = () => {
       const style = getComputedStyle(stage)
       if (style.position !== 'sticky') return poster
-      // Same range as the CSS steps: from the stage sticking under the
-      // navbar to the track's end reaching the bottom of the screen.
       const nav = parseFloat(style.top) || 0
       const { top, height } = track.getBoundingClientRect()
       const p = (nav - top) / (height - (window.innerHeight - nav))
@@ -857,8 +871,6 @@ function WheelFrames() {
     const draw = () => {
       raf = 0
       const want = wanted()
-      // Until every frame is in, show the nearest one that is, so a fast
-      // scroll still finds the wheel roughly where it should be.
       let best = -1
       for (let d = 0; d < count && best < 0; d++) {
         if (frames[want - d]) best = want - d
@@ -882,13 +894,10 @@ function WheelFrames() {
           frames[i] = img
           schedule()
         },
-        () => {} // a missing frame just leaves a gap the neighbours cover
+        () => {}
       )
     }
 
-    // Poster first, then coarse to fine - every 8th frame, every 4th, ... -
-    // so the motion reads early and sharpens as the rest arrive. A few at a
-    // time, so the frames never crowd out the rest of the page.
     const loadAll = async () => {
       const order = [poster]
       if (!prefersReducedMotion()) {
@@ -903,7 +912,6 @@ function WheelFrames() {
       await Promise.all(Array.from({ length: 4 }, worker))
     }
 
-    // Nothing is fetched until the section is within a screen or so.
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
@@ -936,7 +944,6 @@ function WheelFrames() {
   )
 }
 
-// "Milena Najeeb" -> "MN", for the reviewer avatars.
 const initials = (name) =>
   name
     .split(/\s+/)
@@ -946,11 +953,7 @@ const initials = (name) =>
 
 const VALUE_ICONS = [ShieldCheck, HandCoins, Clock]
 
-// The owner's page. It shares the navbar and footer with the home page;
-// everything between them is its own, starting with a dark hero that stays
-// dark in both themes so the page reads as somewhere new.
 function AboutPage({ t, language, onWhatsApp }) {
-  // Milena's review is the one that talks about the owner.
   const quote = REVIEWS[0]
 
   return (
@@ -1018,8 +1021,6 @@ function AboutPage({ t, language, onWhatsApp }) {
           </div>
         </div>
       </section>
-
-      {/* Pinned and dealt from a pile like the home page's Services. */}
       <section className="about-values">
         <div className="services-track">
           <div className="services-stage">
@@ -1073,8 +1074,6 @@ function AboutPage({ t, language, onWhatsApp }) {
   )
 }
 
-// The app's privacy policy. Plain reading page between the shared navbar and
-// footer; the #delete-account box is the link Google Play asks for.
 function PrivacyPage({ t }) {
   const p = t.privacy
   return (
@@ -1127,8 +1126,49 @@ function PrivacyPage({ t }) {
   )
 }
 
+function TermsPage({ t }) {
+  const p = t.terms
+  return (
+    <main className="privacy-page">
+      <a href={HOME_URL} className="privacy-back">
+        <ArrowLeft size={18} aria-hidden="true" />
+        {t.backHome}
+      </a>
+      <span className="eyebrow">{p.eyebrow}</span>
+      <h1>{p.title}</h1>
+      <p className="privacy-lede">{p.lede}</p>
+      <p className="privacy-updated">{p.updated}</p>
+
+      {p.sections.map((s) => (
+        <section key={s.heading}>
+          <h2>{s.heading}</h2>
+          <p>{s.body}</p>
+        </section>
+      ))}
+
+      <section>
+        <h2>{p.contactHeading}</h2>
+        <p>{p.contactBody}</p>
+        <ul className="privacy-contact">
+          <li>
+            <a href={`https://wa.me/${PHONE.e164}`} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={18} aria-hidden="true" />
+              <span dir="ltr">{PHONE.intl}</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${EMAIL.support}`}>
+              <Mail size={18} aria-hidden="true" />
+              <span>{EMAIL.support}</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  )
+}
+
 function App() {
-  // An explicit choice wins; otherwise follow the device's light/dark setting.
   const [darkMode, setDarkMode] = useState(() => {
     const saved = readPref('zt-theme')
     if (saved) return saved === 'dark'
@@ -1143,7 +1183,6 @@ function App() {
   useSmoothScroll(menuOpen)
   useSpotlight()
 
-  // The new theme spreads out in a circle from the button that was pressed.
   const toggleTheme = (e) => {
     writePref('zt-theme', darkMode ? 'light' : 'dark')
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect()
@@ -1158,17 +1197,12 @@ function App() {
     })
   }
 
-  // Switching language mirrors the whole layout; a cross-fade hides the jump.
   const toggleLanguage = () => {
     const next = language === 'en' ? 'ar' : 'en'
     writePref('zt-lang', next)
     withViewTransition('lang', () => setLanguage(next))
   }
 
-  // Full paths rather than bare #hashes, so the same links work from the
-  // About page. On the home page Lenis still treats them as in-page anchors.
-  // Home is #top on the home page (nothing has that id, so Lenis glides to
-  // the very top) and is lit until the first listed section takes over.
   const homeHref = IS_SUBPAGE ? HOME_URL : '#top'
   const navItems = [
     { href: homeHref, label: t.home },
@@ -1181,8 +1215,7 @@ function App() {
   ]
   const isActive = (href) => {
     if (IS_ABOUT) return href === ABOUT_URL
-    // The privacy page isn't in the nav, so nothing is lit there.
-    if (IS_PRIVACY) return false
+    if (IS_PRIVACY || IS_TERMS) return false
     return activeSection ? href === `${HOME_URL}#${activeSection}` : href === homeHref
   }
   const navLinkProps = (href) => ({
@@ -1198,15 +1231,11 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Arriving on a #link (/#services from the About page, or the app stores'
-  // /privacy/#delete-account): the browser looks for the target before React
-  // has drawn it, so jump there now.
   useEffect(() => {
     if (IS_ABOUT || !window.location.hash) return
     document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView()
   }, [])
 
-  // Close the mobile menu on Escape, and whenever the viewport grows to desktop
   useEffect(() => {
     if (!menuOpen) return
     const onKeyDown = (e) => {
@@ -1226,8 +1255,6 @@ function App() {
     }
   }, [menuOpen])
 
-  // Layout effects, so a View Transition's flushSync applies these to <html>
-  // before the browser snapshots the new state.
   useLayoutEffect(() => {
     if (darkMode) {
       document.documentElement.setAttribute('data-theme', 'dark')
@@ -1253,11 +1280,8 @@ function App() {
 
   return (
     <div className="app">
-      {/* Header/Navigation */}
       <header className={`navbar ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
         <div className="navbar-container">
-          {/* No element has id="top", so Lenis glides to the very top. From
-              the About page the logo goes home. */}
           <a href={IS_SUBPAGE ? HOME_URL : '#top'} className="logo-section" onClick={() => setMenuOpen(false)}>
             <img src={darkMode ? logoDark : logoLight} alt="Zein Tyres Logo" className="logo" />
             <h1 className="brand-name">Zein Tyres</h1>
@@ -1321,9 +1345,10 @@ function App() {
         <AboutPage t={t} language={language} onWhatsApp={handleWhatsApp} />
       ) : IS_PRIVACY ? (
         <PrivacyPage t={t} />
+      ) : IS_TERMS ? (
+        <TermsPage t={t} />
       ) : (
         <>
-          {/* Hero Section */}
           <section className="hero">
             <div className="hero-content">
               <p className="hero-pill">
@@ -1360,8 +1385,6 @@ function App() {
               </div>
             </div>
           </section>
-
-          {/* Quick Info Bar */}
           <section className="quick-info" data-reveal="zoom">
             <div className="info-card" data-reveal>
               <span className="info-icon"><Clock size={26} aria-hidden="true" /></span>
@@ -1384,11 +1407,7 @@ function App() {
               <p>{t.weComeToYou}</p>
             </div>
           </section>
-
-          {/* Get the app */}
           <AppPromo t={t} />
-
-          {/* Statement - lights up word by word as it scrolls past */}
           <section className="statement">
             <ScrollLitText text={t.statement} className="statement-text" />
             <div className="stats">
@@ -1406,11 +1425,6 @@ function App() {
               </div>
             </div>
           </section>
-
-          {/* Services Section - the track is the scroll distance over which the
-              cards are dealt from one pile into the grid while the stage stays
-              pinned. The deal moves each .service-deal wrapper, so it never
-              fights the card's own reveal. */}
           <section id="services" className="services">
             <div className="services-track">
               <div className="services-stage">
@@ -1440,9 +1454,6 @@ function App() {
               </div>
             </div>
           </section>
-
-          {/* How it works - the stage stays pinned while the track scrolls past,
-              and the steps and the wheel play through as it does */}
           <section id="how-it-works" className="story">
             <div className="story-track">
               <div className="story-stage">
@@ -1468,8 +1479,6 @@ function App() {
               </div>
             </div>
           </section>
-
-          {/* Gallery Section */}
           <section id="gallery" className="gallery">
             <div className="section-header" data-reveal>
               <span className="eyebrow">{t.galleryEyebrow}</span>
@@ -1483,8 +1492,6 @@ function App() {
               </div>
             </div>
           </section>
-
-          {/* Testimonials Section */}
           <section id="testimonials" className="testimonials">
             <div className="section-header" data-reveal>
               <span className="eyebrow">{t.reviewsEyebrow}</span>
@@ -1524,8 +1531,6 @@ function App() {
               </a>
             </p>
           </section>
-
-          {/* Contact Section */}
           <section id="contact" className="contact">
             <div className="section-header" data-reveal>
               <span className="eyebrow">{t.contactEyebrow}</span>
@@ -1590,8 +1595,6 @@ function App() {
               </div>
             </div>
           </section>
-
-          {/* Social Media Section */}
           <section id="social" className="social-media">
             <div className="section-header" data-reveal>
               <span className="eyebrow">{t.socialEyebrow}</span>
@@ -1616,7 +1619,6 @@ function App() {
         </>
       )}
 
-      {/* Footer */}
       <footer className="footer">
         <div className="footer-inner">
           <div className="footer-brand">
@@ -1645,7 +1647,11 @@ function App() {
         </div>
         <div className="footer-bottom">
           <p>{t.copyright}</p>
-          <p><a href={PRIVACY_URL}>{t.privacyLink}</a></p>
+          <p>
+            <a href={TERMS_URL}>{t.termsLink}</a>
+            {' · '}
+            <a href={PRIVACY_URL}>{t.privacyLink}</a>
+          </p>
         </div>
       </footer>
     </div>

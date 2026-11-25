@@ -6,13 +6,11 @@
 
 :root {
   color-scheme: light;
-  /* Brand */
   --secondary-color: #dc143c;
   --brand-deep: #a80d2e;
   --brand-tint: rgba(220, 20, 60, 0.08);
   --brand-tint-strong: rgba(220, 20, 60, 0.16);
   --brand-glow: rgba(220, 20, 60, 0.35);
-  /* Neutrals */
   --heading-color: #111114;
   --text-color: #2a2a31;
   --muted-color: #62626d;
@@ -25,23 +23,14 @@
   --dot-color: rgba(17, 17, 20, 0.15);
   --navbar-scrolled-bg: rgba(246, 246, 247, 0.78);
   --footer-bg: #0f0f12;
-  /* Depth. Layered shadows: a tight contact shadow plus a wide soft one. */
   --shadow-sm: 0 1px 2px rgba(16, 16, 20, 0.05);
   --shadow: 0 1px 2px rgba(16, 16, 20, 0.04), 0 8px 24px -8px rgba(16, 16, 20, 0.12);
   --shadow-lg: 0 2px 6px rgba(16, 16, 20, 0.04), 0 28px 56px -16px rgba(16, 16, 20, 0.24);
   --radius: 16px;
   --radius-lg: 24px;
-  /* Plus Jakarta Sans has no Arabic glyphs, so Arabic text falls through to
-     IBM Plex Sans Arabic automatically. */
   --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  /* Height of the fixed navbar. Sections and the hero offset themselves by
-     this, so it must be kept in sync with the navbar padding + logo size
-     at every breakpoint. */
   --nav-h: 92px;
-  /* Horizontal page gutter, tightened on small screens. */
   --gutter: 2rem;
-  /* Motion. Expo-out reads as "fast then settles", which is what makes the
-     reveals feel deliberate rather than floaty. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -61,13 +50,9 @@
   --surface-2: #1c1c20;
   --border-color: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.14);
-  /* Light dots on a dark page read fainter than dark dots on a light one,
-     so the dark theme needs a stronger dot to look the same. */
   --dot-color: rgba(255, 255, 255, 0.26);
   --navbar-scrolled-bg: rgba(11, 11, 13, 0.72);
   --footer-bg: #060607;
-  /* The old dark theme used white shadows, which read as a glow. Depth on a
-     dark page comes from black shadows plus the hairline borders. */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 28px 56px -16px rgba(0, 0, 0, 0.85);
@@ -86,11 +71,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Belt and braces against sideways scroll on phones: a single overflowing
-   child used to be able to push the whole page wider than the viewport.
-   body uses clip, not hidden - hidden would make body a scroll container
-   that never scrolls, and the CSS scroll timelines below would latch onto
-   it and never move. */
 html {
   overflow-x: hidden;
 }
@@ -99,8 +79,6 @@ body {
   overflow-x: clip;
 }
 
-/* Anchor links must not land under the fixed navbar. Lenis takes over
-   scrolling when it runs, and native smooth scrolling would fight it. */
 html {
   scroll-behavior: smooth;
 }
@@ -132,7 +110,6 @@ html.lenis {
   }
 }
 
-/* Freeze the page behind the open mobile menu. */
 body.menu-open {
   overflow: hidden;
 }
@@ -145,9 +122,6 @@ body.menu-open {
   overflow-x: clip;
 }
 
-/* A faint dot grid behind the whole page. It is fixed, so it stays put while
-   the content scrolls over it; isolation on .app keeps it above the body
-   background. Decoration only. */
 .app::before {
   content: '';
   position: fixed;
@@ -158,13 +132,10 @@ body.menu-open {
   pointer-events: none;
 }
 
-/* Nothing should be able to spill sideways: long words, unbroken phone
-   numbers and Arabic strings all wrap instead of widening the page. */
 .app :where(h1, h2, h3, p, a, span, button, strong, small, blockquote) {
   overflow-wrap: break-word;
 }
 
-/* Letter-spacing pulls Arabic letters apart and breaks their joins. */
 :root[lang='ar'] .app :where(h1, h2, h3, p, a, span, button, strong, small, blockquote) {
   letter-spacing: 0;
 }
@@ -173,7 +144,6 @@ section[id] {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
-/* RTL Support */
 html[dir="rtl"] .navbar-container {
   flex-direction: row-reverse;
 }
@@ -190,10 +160,6 @@ html[dir="rtl"] .navbar-buttons {
   flex-direction: row-reverse;
 }
 
-/* NOTE: these RTL rules out-specify the plain `.hero` / `.hero-buttons`
-   selectors inside the media queries below, so anything they set would win on
-   mobile too. Keep every layout-flipping RTL rule behind a min-width query so
-   the phone layout stays in control. */
 @media (min-width: 769px) {
   html[dir="rtl"] .hero {
     grid-template-columns: 1fr 1fr;
@@ -213,9 +179,6 @@ html[dir="rtl"] .section-header {
   margin-right: 0;
 }
 
-/* ==========================================================================
-   Navigation
-   ========================================================================== */
 .navbar {
   position: fixed;
   top: 0;
@@ -239,8 +202,6 @@ html[dir="rtl"] .section-header {
   backdrop-filter: saturate(180%) blur(16px);
 }
 
-/* The open drawer needs a fully opaque backdrop even at scroll position 0 —
-   at 0.95 alpha the hero text ghosts through behind the menu items. */
 .navbar.menu-open {
   background-color: var(--bg-color);
   box-shadow: var(--shadow-lg);
@@ -300,8 +261,6 @@ html[dir="rtl"] .section-header {
   padding: 0.55rem 0.9rem;
   border-radius: 999px;
   transition: color 0.2s ease, background-color 0.2s ease;
-  /* "Follow Us" is the only two-word link — keep it on one line when the row
-     gets tight on tablets rather than letting it wrap under itself. */
   white-space: nowrap;
 }
 
@@ -365,8 +324,6 @@ html[dir="rtl"] .section-header {
   flex-shrink: 0;
 }
 
-/* Hamburger — desktop-hidden, shown at the same breakpoint that hides
-   .nav-links so the sections are never unreachable. */
 .nav-toggle {
   display: none;
   width: 44px;
@@ -393,7 +350,6 @@ html[dir="rtl"] .section-header {
   }
 }
 
-/* Slide-down mobile menu */
 .mobile-nav {
   display: none;
   flex-direction: column;
@@ -439,7 +395,6 @@ html[dir="rtl"] .mobile-nav a {
   }
 }
 
-/* Tap-anywhere-to-close layer behind the open menu. */
 .nav-scrim {
   position: fixed;
   inset: 0;
@@ -450,9 +405,6 @@ html[dir="rtl"] .mobile-nav a {
   cursor: pointer;
 }
 
-/* ==========================================================================
-   Hero
-   ========================================================================== */
 .hero {
   position: relative;
   isolation: isolate;
@@ -468,8 +420,6 @@ html[dir="rtl"] .mobile-nav a {
   min-height: 80vh;
 }
 
-/* A soft brand glow behind the photo. Decoration only; the dot grid behind
-   it comes from .app::before. */
 .hero::before {
   content: '';
   position: absolute;
@@ -498,7 +448,6 @@ html[dir="rtl"] .mobile-nav a {
   color: var(--heading-color);
 }
 
-/* Green "we're open" dot; the pulse ring is added under Motion. */
 .live-dot {
   width: 8px;
   height: 8px;
@@ -590,7 +539,6 @@ html[dir="rtl"] .mobile-nav a {
     0 12px 28px -10px var(--brand-glow);
 }
 
-/* A light sweep that crosses the button on hover. */
 .btn-primary::after {
   content: '';
   position: absolute;
@@ -620,8 +568,6 @@ html[dir='rtl'] .btn-arrow {
   color: #25d366;
 }
 
-/* Touch devices keep :hover styles stuck after a tap, so lift-on-hover
-   effects are gated to real pointers and replaced by :active feedback. */
 @media (hover: hover) {
   .btn-primary:hover {
     transform: translateY(-2px);
@@ -692,19 +638,13 @@ html[dir='rtl'] .btn-arrow {
   }
 }
 
-/* ==========================================================================
-   Quick Info Bar
-   ========================================================================== */
 .quick-info {
   position: relative;
   overflow: hidden;
   display: grid;
-  /* min() keeps the track from demanding 240px on a 320px-wide phone,
-     which is what forced the old horizontal overflow. */
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 1rem;
   padding: 1.25rem;
-  /* Lines up with the hero content edges instead of the viewport's. */
   width: calc(min(1200px, 100%) - 2 * var(--gutter));
   margin: 0 auto 3rem;
   border-radius: var(--radius-lg);
@@ -756,7 +696,6 @@ html[dir='rtl'] .btn-arrow {
   opacity: 0.85;
 }
 
-/* Tap-to-call / tap-to-email straight from the info bar. */
 .info-link {
   color: inherit;
   text-decoration: none;
@@ -780,16 +719,12 @@ html[dir='rtl'] .btn-arrow {
   }
 }
 
-/* ==========================================================================
-   Statement + stats
-   ========================================================================== */
 .statement {
   max-width: 1200px;
   margin: 0 auto;
   padding: 5rem var(--gutter) 3rem;
 }
 
-/* Each word is a .lit-word span; they light up on scroll under Motion. */
 .statement-text {
   max-width: 22ch;
   margin-inline: auto;
@@ -821,7 +756,6 @@ html[dir='rtl'] .btn-arrow {
   text-align: center;
 }
 
-/* Tabular figures keep the number from jittering sideways as it counts. */
 .stat-value {
   font-size: clamp(2.75rem, 7vw, 4.5rem);
   font-weight: 800;
@@ -846,12 +780,6 @@ html[dir='rtl'] .btn-arrow {
   white-space: nowrap;
 }
 
-/* ==========================================================================
-   About page (about/index.html)
-   ========================================================================== */
-/* A panel inset below the navbar, so the page reads as its own place from
-   the first screen. Its colours are local tokens: light by default, and the
-   dark set below under the dark theme. */
 .about-hero {
   --hero-bg: var(--surface);
   --hero-glow: rgba(220, 20, 60, 0.12);
@@ -897,14 +825,12 @@ html[dir='rtl'] .btn-arrow {
   --hero-stroke: rgba(255, 255, 255, 0.08);
   --hero-chip: rgba(255, 255, 255, 0.08);
   --hero-chip-border: rgba(255, 255, 255, 0.14);
-  /* The brand red is too dark to read on the dark panel; lift it. */
   --hero-accent: #ff4d6d;
   --hero-name-accent: linear-gradient(90deg, #ff4d6d, #ff1744);
   --hero-photo-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
   --hero-badge-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
 }
 
-/* A faint line grid that fades out towards the edges. Decoration only. */
 .about-hero::before {
   content: '';
   position: absolute;
@@ -919,7 +845,6 @@ html[dir='rtl'] .btn-arrow {
   pointer-events: none;
 }
 
-/* The founding year in giant outlined numerals behind everything. */
 .about-watermark {
   position: absolute;
   z-index: -1;
@@ -997,7 +922,6 @@ html[dir='rtl'] .about-back svg {
   color: transparent;
 }
 
-/* Arabic letters need room above and below to join and stack. */
 :root[lang='ar'] .about-name {
   line-height: 1.3;
 }
@@ -1032,8 +956,6 @@ html[dir='rtl'] .about-back svg {
   color: var(--hero-muted);
 }
 
-/* Square photo in a portrait frame: the crop only loses studio wall. The
-   fill matches that wall while the image loads. */
 .about-portrait {
   position: relative;
   isolation: isolate;
@@ -1042,7 +964,6 @@ html[dir='rtl'] .about-back svg {
   max-width: 420px;
 }
 
-/* A tilted brand-red card peeking out from behind the photo. */
 .about-portrait::before {
   content: '';
   position: absolute;
@@ -1177,7 +1098,6 @@ html[dir='rtl'] .about-portrait::before {
   }
 }
 
-/* His story: the title holds still while the paragraphs scroll past it. */
 .about-story {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1223,7 +1143,6 @@ html[dir='rtl'] .about-portrait::before {
   padding: 4.5rem var(--gutter);
 }
 
-/* A real Google review that happens to be about him. */
 .about-quote {
   max-width: 900px;
   margin: 0 auto;
@@ -1300,7 +1219,6 @@ html[dir='rtl'] .about-portrait::before {
   gap: 0.85rem;
 }
 
-/* A primary button for red backgrounds. */
 .btn-light {
   background-color: #fff;
   color: var(--brand-deep);
@@ -1323,14 +1241,10 @@ html[dir='rtl'] .about-portrait::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Moving between the home page and the About page cross-fades instead of
-     flashing white. Both pages load this stylesheet, which is what opts the
-     navigation in. */
   @view-transition {
     navigation: auto;
   }
 
-  /* The About hero plays in like the home hero does. */
   .about-hero-text > * {
     animation: hero-rise 1s var(--ease-out) backwards;
   }
@@ -1371,9 +1285,6 @@ html[dir='rtl'] .about-portrait::before {
   }
 }
 
-/* ==========================================================================
-   Sections
-   ========================================================================== */
 .services,
 .gallery,
 .testimonials,
@@ -1401,7 +1312,6 @@ html[dir='rtl'] .about-portrait::before {
   color: var(--secondary-color);
 }
 
-/* Short rule before the label; it draws in with the section reveal. */
 .eyebrow::before {
   content: '';
   width: 28px;
@@ -1430,9 +1340,6 @@ html[dir='rtl'] .eyebrow::before {
   color: var(--muted-color);
 }
 
-/* Cards that carry a pointer-following glow (see useSpotlight in App.jsx).
-   isolation keeps the glow above the card's background but under its
-   content without touching the children's positioning. */
 [data-spotlight] {
   position: relative;
   isolation: isolate;
@@ -1456,15 +1363,12 @@ html[dir='rtl'] .eyebrow::before {
   }
 }
 
-/* Services Section */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 1.25rem;
 }
 
-/* Carries the deal animation (under Motion); a grid so the card still fills
-   the row's height. */
 .service-deal {
   display: grid;
 }
@@ -1521,9 +1425,6 @@ html[dir='rtl'] .eyebrow::before {
   }
 }
 
-/* How it works */
-/* Unpinned (the fallback), this is a plain list of steps beside the wheel.
-   The pinned version, under Motion, stacks the steps and plays through them. */
 .story {
   max-width: 1200px;
   margin: 0 auto 2rem;
@@ -1589,7 +1490,6 @@ html[dir='rtl'] .eyebrow::before {
   color: var(--muted-color);
 }
 
-/* One bar per step; only shown when pinned. */
 .story-progress {
   grid-area: progress;
   display: none;
@@ -1619,9 +1519,6 @@ html[dir='rtl'] .story-progress span::after {
   transform-origin: right;
 }
 
-/* The frame-by-frame wheel (see WheelFrames in App.jsx). The frames are
-   transparent, so the page shows through; on the dark theme a faint light
-   behind it keeps a black tyre from sinking into a black page. */
 .story-visual {
   position: relative;
   isolation: isolate;
@@ -1644,9 +1541,6 @@ html[dir='rtl'] .story-progress span::after {
   margin-inline: auto;
 }
 
-/* Gallery Section */
-/* Capped at 420px and centred so the single shop photo doesn't stretch into a
-   page-wide square; extra photos still flow into more columns. */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 420px));
@@ -1688,10 +1582,6 @@ html[dir='rtl'] .story-progress span::after {
   text-align: start;
 }
 
-/* Testimonials Section */
-/* The reviews are a growing list, so they live in a fixed-height box that
-   scrolls instead of stretching the page. The side padding leaves room for the
-   cards' hover lift and shadow, which a flush edge would clip. */
 .testimonials-scroll {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
@@ -1753,8 +1643,6 @@ html[dir='rtl'] .story-progress span::after {
   color: #f5b301;
 }
 
-/* Reviews are quoted with their real rating, so a four-star one needs an
-   outlined fifth star rather than a filled one. */
 .testimonial-card .star-empty {
   opacity: 0.45;
 }
@@ -1843,7 +1731,6 @@ html[dir='rtl'] .story-progress span::after {
   }
 }
 
-/* Contact Section */
 .contact-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1917,8 +1804,6 @@ html[dir='rtl'] .story-progress span::after {
   line-height: 1.5;
 }
 
-/* Calling, messaging and emailing are the whole point of this section on a
-   phone, but these were 21px-tall tap targets. Give them a real hit area. */
 .contact-item a,
 .contact-item .link-button {
   display: inline-flex;
@@ -1954,8 +1839,6 @@ html[dir='rtl'] .story-progress span::after {
   }
 }
 
-/* Next to the contact list the map stretches to the list's height; stacked
-   on smaller screens it falls back to the min-height. */
 .map-container {
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1971,13 +1854,10 @@ html[dir='rtl'] .story-progress span::after {
   border: 0;
 }
 
-/* Google's embed has no dark style; inverting it and rotating the hue back
-   gives a dark map whose water and parks still read correctly. */
 :root[data-theme='dark'] .map-container iframe {
   filter: invert(0.9) hue-rotate(180deg) saturate(0.8);
 }
 
-/* Social Media Section */
 .social-media {
   padding: 4.5rem var(--gutter);
   max-width: 1200px;
@@ -1999,7 +1879,6 @@ html[dir='rtl'] .story-progress span::after {
   align-items: center;
   gap: 0.9rem;
   padding: 1.75rem 2rem;
-  /* Equal cards regardless of label length — "TikTok" is shorter than the rest. */
   min-width: 11rem;
   border-radius: var(--radius);
   background-color: var(--surface);
@@ -2065,7 +1944,6 @@ html[dir='rtl'] .story-progress span::after {
   }
 }
 
-/* Footer */
 .footer {
   background-color: var(--footer-bg);
   color: rgba(255, 255, 255, 0.68);
@@ -2075,8 +1953,6 @@ html[dir='rtl'] .story-progress span::after {
   padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
-/* Footer content lines up with the page content above, which is 1200px
-   including the gutter on each side. */
 .footer-inner {
   max-width: calc(1200px - 2 * var(--gutter));
   margin: 0 auto;
@@ -2164,7 +2040,6 @@ html[dir='rtl'] .story-progress span::after {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.5);
-  /* Copyright on one side, the privacy link on the other; stacked when narrow. */
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -2184,10 +2059,6 @@ html[dir='rtl'] .story-progress span::after {
   }
 }
 
-/* ==========================================================================
-   Privacy policy (/privacy/)
-   A plain reading page: one narrow column, the site's type and colours.
-   ========================================================================== */
 .privacy-page {
   max-width: 760px;
   margin: 0 auto;
@@ -2195,7 +2066,6 @@ html[dir='rtl'] .story-progress span::after {
 }
 
 .privacy-back {
-  /* Its own line, so the eyebrow below doesn't sit beside it. */
   display: flex;
   width: fit-content;
   align-items: center;
@@ -2234,9 +2104,14 @@ html[dir='rtl'] .privacy-back svg {
   color: var(--muted-color);
 }
 
+.privacy-updated {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted-color);
+}
+
 .privacy-page section {
   margin-top: 2.25rem;
-  /* Clear the fixed navbar when jumped to by #link. */
   scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
@@ -2300,24 +2175,6 @@ html[dir='rtl'] .privacy-back svg {
   padding-inline-start: 1.25rem;
 }
 
-/* ==========================================================================
-   Motion
-   Two layers, both off under prefers-reduced-motion:
-   1. Entrance and reveal - time-based. The hero plays once on load, here.
-      Everything tagged [data-reveal] is driven by useScrollReveal() in
-      App.jsx, which plays it in on the way down and back out on the way up.
-      Both animate the individual translate / scale / rotate properties so
-      they never fight the hover effects, which use transform.
-   2. Scroll-linked - progress bar, hero exit, gallery parallax and curtain,
-      the word-by-word statement and the two pinned sections (services
-      dealt from a pile, How it works) are tied directly to scroll position
-      with CSS scroll timelines. Browsers without them simply skip this
-      layer and get the plain layout.
-   Theme and language switches also morph via View Transitions, at the end.
-   ========================================================================== */
-
-/* Lives on the bottom edge of the navbar; only shown where scroll timelines
-   are supported. */
 .scroll-progress {
   display: none;
   position: absolute;
@@ -2346,7 +2203,6 @@ html[dir='rtl'] .scroll-progress {
     animation: live-pulse 2s ease-out infinite;
   }
 
-  /* --- Hero entrance ---------------------------------------------------- */
   .hero-content > * {
     animation: hero-rise 1s var(--ease-out) backwards;
   }
@@ -2359,8 +2215,6 @@ html[dir='rtl'] .scroll-progress {
   .hero-content > :nth-child(6) { animation-delay: 0.52s; }
   .hero-content > :nth-child(7) { animation-delay: 0.64s; }
 
-  /* The call-to-action buttons skip the stagger so they're tappable on first
-     paint instead of fading in last. */
   .hero-content > .hero-buttons {
     animation: none;
   }
@@ -2373,19 +2227,10 @@ html[dir='rtl'] .scroll-progress {
     animation: hero-settle 1.8s var(--ease-out) 0.25s backwards;
   }
 
-  /* --- Reveal on scroll ------------------------------------------------- */
-  /* Covers first paint only. Once useScrollReveal() has posed every element
-     it sets data-reveal-ready and its animations take over from here. */
   html:not([data-reveal-ready]) [data-reveal] {
     opacity: 0;
   }
 
-  /* --- Services as a deck (phones and tablets) ------------------------- */
-  /* One card per row, each sticking under the navbar so the next slides up
-     over it. Every card sticks a little lower than the one before, so the
-     top edges of the ones underneath stay showing. Plain sticky, so it works
-     without scroll timelines; where they exist, the covered cards also sink
-     back (under Scroll-linked). Big screens deal from a pile instead. */
   @media (max-width: 900px) and (min-height: 520px) {
     .services-grid {
       grid-template-columns: 1fr;
@@ -2399,7 +2244,6 @@ html[dir='rtl'] .scroll-progress {
       transform-origin: 50% 0;
     }
 
-    /* Darkens a covered card; animated with the sinking. */
     .service-deal::after {
       content: '';
       position: absolute;
@@ -2418,7 +2262,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* --- Scroll-linked ------------------------------------------------------ */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .scroll-progress {
@@ -2427,11 +2270,6 @@ html[dir='rtl'] .scroll-progress {
       animation-timeline: scroll(root);
     }
 
-    /* As the hero leaves, the text lifts away faster than the page and the
-       photo lags behind and recedes - a cheap but convincing depth cue.
-       Two-column layout only: on phones the hero is taller than the screen,
-       so the effect barely shows, and fading the whole text block from a
-       scroll timeline made it vanish shortly after load on real phones. */
     @media (min-width: 901px) {
       .hero {
         view-timeline: --hero block;
@@ -2452,10 +2290,6 @@ html[dir='rtl'] .scroll-progress {
       }
     }
 
-    /* The photo drifts inside its frame as it crosses the screen. The
-       timeline is named on the item because the item clips (overflow:
-       hidden), and a plain view() on the img would track that box instead
-       of the page. */
     .gallery-item {
       view-timeline: --gallery-item block;
     }
@@ -2466,9 +2300,6 @@ html[dir='rtl'] .scroll-progress {
       animation-timeline: --gallery-item;
     }
 
-    /* ...and opens from the middle like a curtain on the way in. Fill is
-       backwards only: once open the clip comes off, or it would cut away the
-       card's shadow. The caption follows it up. */
     .gallery-item {
       animation: gallery-curtain linear backwards;
       animation-timeline: view();
@@ -2481,7 +2312,6 @@ html[dir='rtl'] .scroll-progress {
       animation-range: entry 60% cover 50%;
     }
 
-    /* Each word gets its own slice of the range inline (ScrollLitText). */
     .statement-text {
       view-timeline: --statement block;
     }
@@ -2492,17 +2322,6 @@ html[dir='rtl'] .scroll-progress {
     }
   }
 
-  /* --- Pinned sections ------------------------------------------------- */
-  /* Both use the same pattern: a tall track scrolls normally, a stage inside
-     it sticks under the navbar, and the stage's content is driven by how far
-     through the track you are. The inset makes the timeline start where the
-     stage sticks rather than at the top of the screen. Screens without the
-     room keep the plain layout. */
-
-  /* Services: the six cards arrive as one messy pile in the middle of the
-     grid and are dealt out to their places, top card first, as you scroll.
-     The whole 3x2 grid has to fit on one screen, so this needs a wide and
-     reasonably tall window; phones and tablets get the deck instead. */
   @media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 650px) {
     section.services,
     section.about-values {
@@ -2529,15 +2348,12 @@ html[dir='rtl'] .scroll-progress {
       margin-bottom: 2rem;
     }
 
-    /* --gap is read by the deal to work out where the pile is. */
     .services-grid {
       --gap: 1rem;
       grid-template-columns: repeat(3, 1fr);
       gap: var(--gap);
     }
 
-    /* A little tighter than the plain cards, so two rows and the title fit
-       on a laptop screen. */
     .service-card {
       padding: 1.4rem 1.5rem;
     }
@@ -2563,10 +2379,6 @@ html[dir='rtl'] .scroll-progress {
       line-height: 1.55;
     }
 
-    /* Each card starts --dx columns and --dy rows away from its own slot,
-       which puts all six over the middle of the grid, at its own --tilt.
-       Earlier cards sit higher in the pile and are dealt first, in
-       overlapping slices of the track. */
     .service-deal {
       --dir: 1;
       animation: service-deal cubic-bezier(0.33, 1, 0.68, 1) both;
@@ -2584,8 +2396,6 @@ html[dir='rtl'] .scroll-progress {
     .service-deal:nth-child(5) { --dx: 0;  --dy: -0.5; --tilt: -5deg; z-index: 2; animation-range: contain 44% contain 78%; }
     .service-deal:nth-child(6) { --dx: -1; --dy: -0.5; --tilt: 3deg;  z-index: 1; animation-range: contain 54% contain 88%; }
 
-    /* The About page's three values: one row, so the pile sits on the middle
-       card and the track is shorter. */
     .about-values .services-track {
       height: 200svh;
     }
@@ -2595,10 +2405,6 @@ html[dir='rtl'] .scroll-progress {
     .about-values .service-deal:nth-child(3) { --dx: -1; --dy: 0; --tilt: -7deg; z-index: 1; animation-range: contain 44% contain 88%; }
   }
 
-  /* The deck (see Services as a deck, above): each card sinks back as the
-     next one slides up over it. A card can only see its own timeline and
-     its ancestors', so every card names one and the grid shares them all;
-     card n then follows card n + 1 on its way up. */
   @media (prefers-reduced-motion: no-preference) and (max-width: 900px) and (min-height: 520px) {
     .services-grid {
       timeline-scope: --deck-2, --deck-3, --deck-4, --deck-5, --deck-6;
@@ -2633,9 +2439,6 @@ html[dir='rtl'] .scroll-progress {
   }
 
   @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
-    /* The stage centres its content in a full screen, which is already
-       plenty of breathing room; the section padding on top read as a gap.
-       (section. to outrank the phone padding further down.) */
     section.story {
       padding-block: 0;
       margin-bottom: 0;
@@ -2651,7 +2454,6 @@ html[dir='rtl'] .scroll-progress {
       height: calc(100svh - var(--nav-h));
     }
 
-    /* How it works: one screen of scrolling per step. */
     .story-track {
       height: calc((100svh - var(--nav-h)) * 4);
       view-timeline-name: --story;
@@ -2667,8 +2469,6 @@ html[dir='rtl'] .scroll-progress {
       animation-timeline: --story;
     }
 
-    /* Four steps, a quarter of the track each. The first starts shown and
-       the last stays shown; keep these in step with storySteps. */
     .story-step:nth-child(1) { animation-name: story-step-first; animation-range: contain 0% contain 25%; }
     .story-step:nth-child(2) { animation-range: contain 25% contain 50%; }
     .story-step:nth-child(3) { animation-range: contain 50% contain 75%; }
@@ -2688,9 +2488,6 @@ html[dir='rtl'] .scroll-progress {
     .story-progress span:nth-child(3)::after { animation-range: contain 50% contain 75%; }
     .story-progress span:nth-child(4)::after { animation-range: contain 75% contain 100%; }
 
-    /* The pinned stage is exactly one screen, so the wheel is sized by
-       height too - title, wheel and step all have to fit. Its frames are
-       picked by WheelFrames in App.jsx over the same range as the steps. */
     .wheel-frames {
       width: min(100%, 560px, 80svh);
     }
@@ -2707,10 +2504,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* --- View transitions --------------------------------------------------- */
-/* withViewTransition() in App.jsx tags <html> with data-vt while one runs.
-   The page's own colour transitions would play inside the new snapshot and
-   muddy it, so they're off for the duration. */
 :root[data-vt],
 :root[data-vt] *,
 :root[data-vt] *::before,
@@ -2718,8 +2511,6 @@ html[dir='rtl'] .scroll-progress {
   transition: none !important;
 }
 
-/* Theme: the new page is revealed by a growing circle (animated from JS, as
-   it starts at the button), over the old one rather than cross-faded. */
 :root[data-vt='theme']::view-transition-old(root),
 :root[data-vt='theme']::view-transition-new(root) {
   animation: none;
@@ -2736,8 +2527,6 @@ html[dir='rtl'] .scroll-progress {
   70%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
 }
 
-/* No blur here: an animated filter is expensive on phones, and mobile Safari
-   can drop the element's layer when it finishes. */
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -2745,7 +2534,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* clip-path can't interpolate to `none`, so the end state is spelled out. */
 @keyframes hero-unveil {
   from { clip-path: inset(100% 0 0 0 round 24px); }
   to { clip-path: inset(0 0 0 0 round 24px); }
@@ -2791,13 +2579,10 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Unlit words are faint rather than gone, so the sentence reads as one. */
 @keyframes word-light {
   from { opacity: 0.16; }
 }
 
-/* 100% is the card's own size, so one step of (100% + gap) is one slot over.
-   It swings a touch past level as it lands, then settles. */
 @keyframes service-deal {
   from {
     translate:
@@ -2817,7 +2602,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Shrinks toward its top edge, which is the part left showing. */
 @keyframes deck-sink {
   to { scale: 0.92; }
 }
@@ -2863,13 +2647,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* ==========================================================================
-   Responsive Design
-   Breakpoints: 1024 (small laptop) / 900 (tablet) / 768 (phone, nav collapses)
-   / 480 (small phone) / 380 (compact phone)
-   ========================================================================== */
-
-/* Tablets and small laptops — pull the gutter in before things get tight. */
 @media (max-width: 1024px) {
   :root {
     --gutter: 1.5rem;
@@ -2888,7 +2665,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* The two-column hero stops working well before the nav does. */
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
@@ -2914,7 +2690,6 @@ html[dir='rtl'] .scroll-progress {
     gap: 1.5rem;
   }
 
-  /* Photo under the text; the story title stops pinning. */
   .about-hero {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -2936,7 +2711,6 @@ html[dir='rtl'] .scroll-progress {
     position: static;
   }
 
-  /* Wheel between the title and the steps, the way it reads on a phone. */
   .story-stage {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -2963,8 +2737,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Seven links plus the wide "العربية" button only just fit before the
-   hamburger takes over; tighten the links until there is room to spare. */
 @media (min-width: 769px) and (max-width: 1100px) {
   .nav-links {
     gap: 0.1rem;
@@ -2976,8 +2748,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Small tablets still show the full link row, which leaves no room for the
-   brand name; the logo already spells it out. */
 @media (min-width: 769px) and (max-width: 900px) {
   .brand-name {
     display: none;
@@ -2988,11 +2758,9 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Phones — the desktop nav collapses into the hamburger here. */
 @media (max-width: 768px) {
   :root {
     --gutter: 1rem;
-    /* Measured: 0.6rem top + 0.6rem bottom padding + a 44px-tall button row. */
     --nav-h: calc(64px + env(safe-area-inset-top));
   }
 
@@ -3010,8 +2778,6 @@ html[dir='rtl'] .scroll-progress {
     font-size: 1.25rem;
   }
 
-  /* Swap the inline links for the drawer. Without this the sections were
-     simply unreachable from the header on a phone. */
   .nav-links {
     display: none;
   }
@@ -3052,8 +2818,6 @@ html[dir='rtl'] .scroll-progress {
     align-items: stretch;
   }
 
-  /* RTL sets justify-content on .hero-buttons at desktop widths; in a stacked
-     column the cross axis is what needs resetting. */
   html[dir="rtl"] .hero-buttons {
     align-items: stretch;
   }
@@ -3103,8 +2867,6 @@ html[dir='rtl'] .scroll-progress {
     border-radius: 24px;
   }
 
-  /* The desktop badge and tilted card hang past the photo's edge, which on a
-     phone would run into the panel's padding. */
   .about-badge {
     inset-inline-start: 1rem;
   }
@@ -3150,7 +2912,6 @@ html[dir='rtl'] .scroll-progress {
     gap: 1rem;
   }
 
-  /* A full-width 1:1 tile made each gallery item a whole screen tall. */
   .gallery-item {
     aspect-ratio: 4 / 3;
   }
@@ -3188,7 +2949,6 @@ html[dir='rtl'] .scroll-progress {
     padding-bottom: 2rem;
   }
 
-  /* Footer links double as tap targets on a phone. */
   .footer-col a {
     min-height: 44px;
     display: inline-flex;
@@ -3196,13 +2956,11 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Small phones */
 @media (max-width: 480px) {
   .hero {
     padding-top: 1.5rem;
   }
 
-  /* One column: the info cards turn into compact rows, icon beside text. */
   .quick-info {
     grid-template-columns: 1fr;
   }
@@ -3272,8 +3030,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Compact phones (iPhone SE, Galaxy S-mini and friends) — the header row is
-   the tightest thing on the page, so shed a few more pixels. */
 @media (max-width: 360px) {
   .logo {
     width: 40px;
@@ -3298,7 +3054,6 @@ html[dir='rtl'] .scroll-progress {
   }
 }
 
-/* Landscape phones: the hero shouldn't reserve most of a 380px-tall viewport. */
 @media (max-height: 480px) and (orientation: landscape) {
   .hero {
     min-height: auto;

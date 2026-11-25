@@ -23,3 +23,6 @@ scripts/wheel-frames/preview
 *.njsproj
 *.sln
 *.sw?
+
+# Local tool settings
+.claude/

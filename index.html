@@ -2,11 +2,6 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Square icons in public/ so their URLs stay stable across builds (Google
-         recrawls favicons rarely). Google shows the icon on a white circle next
-         to results, so these use the light-mode logo. The SVG swaps in the
-         dark-mode logo for dark browsers (not Safari, which takes the PNGs).
-         Regenerate with scripts/make-icons.ps1. -->
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -18,9 +13,6 @@
     <meta name="format-detection" content="telephone=no" />
     <title>Zein Tyres - Professional Tire Shop Amchit, Lebanon</title>
 
-    <!-- Apply the saved (or the device's) theme and language before first
-         paint, so a returning visitor never sees a flash of the wrong one.
-         Keys and defaults must match readPref() in src/App.jsx. -->
     <script>
       try {
         var zt = document.documentElement
@@ -43,12 +35,6 @@
     />
     <link rel="canonical" href="https://www.zeintyres.com/" />
 
-    <!-- Link previews (iMessage, WhatsApp, Facebook, LinkedIn). Scrapers never
-         run our JS, so everything they show has to be static in this head. The
-         image lives in public/ rather than src/assets/ so its URL stays stable:
-         Vite content-hashes anything under src/, and these previews are cached
-         hard by the platforms. Absolute URL is required - several scrapers
-         reject relative paths. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Zein Tyres" />
     <meta property="og:url" content="https://www.zeintyres.com/" />
@@ -67,15 +53,6 @@
     <meta name="twitter:description" content="Zein Tyres - Professional tire sales, repairs, maintenance, wheel alignment &amp; 24/7 SOS roadside service in Amchit, Lebanon" />
     <meta name="twitter:image" content="https://www.zeintyres.com/og-image.png" />
 
-    <!-- Structured data for the local listing. Like the preview tags above,
-         this has to be static in the head: Google reads it without waiting on
-         our JS, and it is what makes the shop eligible for the hours, phone
-         and directions shown directly in search results.
-
-         Deliberately no aggregateRating here. The 4.9/37 belongs to the Google
-         listing, and marking up your own rating on your own site is what
-         Google calls self-serving review markup - it earns a manual action
-         rather than stars. The listing supplies those on its own. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

@@ -1,10 +1,3 @@
-// The 3D wheel behind the How it works frame sequence, built from code - no
-// model files. render.mjs loads this page in a headless browser and calls
-// renderFrame(t) for t from 0 to 1. The choreography in pose() lines up with
-// the four steps, a quarter of t each.
-//
-// Everything is built with the axle along +Y (the lathe axis) and the face
-// at +Y; wheelRoot turns that towards the camera.
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -12,7 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const params = new URLSearchParams(location.search)
 const OUT_W = Number(params.get('w') ?? 800)
 const OUT_H = Number(params.get('h') ?? 667)
-const SS = 2 // rendered at twice the size and scaled down, for clean edges
+const SS = 2
 const W = OUT_W * SS
 const H = OUT_H * SS
 
@@ -37,7 +30,6 @@ const camera = new THREE.PerspectiveCamera(27, W / H, 0.1, 50)
 camera.position.set(0, 0.35, 6.4)
 camera.lookAt(0, -0.08, 0)
 
-// --- Lights ---------------------------------------------------------------
 const key = new THREE.DirectionalLight(0xffffff, 2.6)
 key.position.set(-2.5, 5, 4)
 key.castShadow = true
@@ -65,7 +57,6 @@ ground.position.y = -1.0
 ground.receiveShadow = true
 scene.add(ground)
 
-// --- Materials ------------------------------------------------------------
 const rubber = new THREE.MeshPhysicalMaterial({
   color: 0x121214, roughness: 0.62, metalness: 0, envMapIntensity: 0.35,
   clearcoat: 0.25, clearcoatRoughness: 0.45, side: THREE.DoubleSide,
@@ -90,7 +81,6 @@ const mesh = (geo, mat) => {
   return m
 }
 
-// --- Geometry helpers -----------------------------------------------------
 const V = (x, y) => new THREE.Vector2(x, y)
 const quad = (p0, p1, p2, n) => {
   const out = []
@@ -111,7 +101,6 @@ const arc = (cx, cy, r, a0, a1, n) => {
 }
 const join = (...parts) => parts.flatMap((p, i) => (i ? p.slice(1) : p))
 
-// --- Tyre -----------------------------------------------------------------
 const Ri = 0.705, Ro = 1.0, Wd = 0.225, C = 0.09
 const frontWall = join(
   quad(V(Ri, Wd * 0.86), V(0.87, Wd * 1.13), V(Ro - C, Wd), 28),
@@ -127,8 +116,6 @@ const SEG = 200
 const tyre = new THREE.Group()
 tyre.add(mesh(new THREE.LatheGeometry(profile, SEG), rubber))
 
-// Sidewall lettering + red pinstripe, painted on a lathe that follows the
-// front sidewall. u runs around the wheel, v from bead to shoulder.
 {
   const decalProfile = frontWall.map((p) => V(p.x, p.y + 0.003))
   let arcLen = 0
@@ -139,13 +126,11 @@ tyre.add(mesh(new THREE.LatheGeometry(profile, SEG), rubber))
   cvs.height = TH
   const g = cvs.getContext('2d')
   const rText = 0.86
-  const uScale = TW / (2 * Math.PI * rText) // px per unit around
-  const vScale = TH / arcLen // px per unit along the profile
-  // Pinstripe near the bead
+  const uScale = TW / (2 * Math.PI * rText)
+  const vScale = TH / arcLen
   g.fillStyle = '#d0112d'
   const stripeV = 0.1
   g.fillRect(0, (1 - stripeV) * TH - 0.006 * vScale, TW, 0.012 * vScale)
-  // Lettering
   g.save()
   const textV = 0.42
   g.translate(0, (1 - textV) * TH)
@@ -165,7 +150,6 @@ tyre.add(mesh(new THREE.LatheGeometry(profile, SEG), rubber))
   const tex = new THREE.CanvasTexture(cvs)
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 8
-  // The lathe runs its u the other way round to reading order.
   tex.wrapS = THREE.RepeatWrapping
   tex.repeat.x = -1
   const decal = new THREE.Mesh(
@@ -179,7 +163,6 @@ tyre.add(mesh(new THREE.LatheGeometry(profile, SEG), rubber))
   tyre.add(decal)
 }
 
-// Directional tread: two staggered rows of slanted blocks.
 {
   const blocks = 60
   const geo = new RoundedBoxGeometry(0.1, 0.17, 0.05, 2, 0.012)
@@ -202,7 +185,6 @@ tyre.add(mesh(new THREE.LatheGeometry(profile, SEG), rubber))
   tyre.add(inst)
 }
 
-// --- Rim ------------------------------------------------------------------
 const rimGroup = new THREE.Group()
 const barrel = join(
   [V(0.655, -0.215), V(0.665, -0.2)],
@@ -212,10 +194,8 @@ const barrel = join(
   [V(0.655, 0.2)],
 )
 rimGroup.add(mesh(new THREE.LatheGeometry(barrel, SEG), alloy))
-// Dark inner face of the barrel, so the gaps between spokes have depth.
 rimGroup.add(mesh(new THREE.CylinderGeometry(0.662, 0.662, 0.4, SEG, 1, true), alloyInner))
 
-// Twin spokes, tapered and bevelled.
 {
   const s = new THREE.Shape()
   s.moveTo(-0.042, 0.17)
@@ -226,9 +206,7 @@ rimGroup.add(mesh(new THREE.CylinderGeometry(0.662, 0.662, 0.4, SEG, 1, true), a
   const geo = new THREE.ExtrudeGeometry(s, {
     depth: 0.05, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.014, bevelSegments: 5, curveSegments: 16,
   })
-  // Shape plane -> wheel face; extrude back along -Y from the face.
   geo.rotateX(Math.PI / 2)
-  // Concave face: the rim end sits deeper than the hub end.
   geo.rotateX(0.14)
   for (let k = 0; k < 5; k++) {
     for (const off of [-0.1, 0.1]) {
@@ -240,7 +218,6 @@ rimGroup.add(mesh(new THREE.CylinderGeometry(0.662, 0.662, 0.4, SEG, 1, true), a
   }
 }
 
-// Hub, centre cap and nuts.
 {
   const hub = join(
     [V(0, 0.228), V(0.07, 0.228)],
@@ -272,7 +249,6 @@ const nuts = new THREE.Group()
 }
 rimGroup.add(nuts)
 
-// --- Brake (stays on the car) ---------------------------------------------
 const disc = new THREE.Group()
 {
   const d = mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.035, 128), discMat)
@@ -300,7 +276,6 @@ const disc = new THREE.Group()
 
 const caliper = new THREE.Group()
 {
-  // Upper right of the disc, as seen from the front.
   const a0 = THREE.MathUtils.degToRad(-78)
   const a1 = a0 + THREE.MathUtils.degToRad(46)
   const s = new THREE.Shape()
@@ -317,8 +292,7 @@ const caliper = new THREE.Group()
   caliper.add(m)
 }
 
-// --- Assembly -------------------------------------------------------------
-const pivot = new THREE.Group() // yaw, pitch, position
+const pivot = new THREE.Group()
 const wheelRoot = new THREE.Group()
 wheelRoot.rotation.x = Math.PI / 2
 pivot.add(wheelRoot)
@@ -329,7 +303,6 @@ const rimSpin = new THREE.Group(); rimSpin.add(rimGroup)
 const discSpin = new THREE.Group(); discSpin.add(disc)
 wheelRoot.add(tyreSpin, rimSpin, discSpin, caliper)
 
-// --- Choreography ---------------------------------------------------------
 const clamp01 = (x) => Math.min(1, Math.max(0, x))
 const seg = (t, a, b) => clamp01((t - a) / (b - a))
 const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2)
@@ -337,20 +310,16 @@ const lerp = (a, b, x) => a + (b - a) * x
 
 const X0 = -1.0
 function pose(t) {
-  // 1. Rolls in from the left (0 - 0.22).
   const roll = inOut(seg(t, 0, 0.22))
   let x = lerp(X0, 0, roll)
   let spin = (x - X0) / Ro
-  // 2. Turns to a three-quarter view to be looked over (0.24 - 0.42).
   const turn = inOut(seg(t, 0.24, 0.42))
   let yaw = lerp(0, -0.78, turn)
   let pitch = lerp(0, 0.1, turn)
   spin += 0.7 * seg(t, 0.24, 0.5)
-  // 3. Comes apart along the axle, then goes back together.
   const ex = inOut(seg(t, 0.5, 0.61)) * (1 - inOut(seg(t, 0.71, 0.83)))
   spin += 0.12 * seg(t, 0.5, 0.75)
   x += 0.32 * ex
-  // 4. Turns back towards side-on and spins up to speed.
   const back = inOut(seg(t, 0.8, 0.93))
   yaw = lerp(yaw, -0.22, back)
   pitch = lerp(pitch, 0.03, back)
@@ -363,8 +332,6 @@ function apply(t) {
   const p = pose(t)
   pivot.position.x = p.x
   pivot.rotation.set(p.pitch, p.yaw, 0, 'YXZ')
-  // Positive Y here is a counter-clockwise turn seen from the front; rolling
-  // to the right is clockwise.
   for (const g of [tyreSpin, rimSpin, discSpin]) g.rotation.y = -p.spin
   rimGroup.position.y = 0.85 * p.ex
   nuts.position.y = 0.5 * p.ex

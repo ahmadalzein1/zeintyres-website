@@ -1,11 +1,3 @@
-/* ==========================================================================
-   Get the app (src/AppPromo.jsx)
-   A dark panel in both themes - like a product band - so the phone and the
-   store badges read as the thing to look at. Uses the site's tokens, type
-   scale, red glow and motion curves; everything else is local to here.
-   ========================================================================== */
-
-/* --- Hero link ----------------------------------------------------------- */
 .hero-app {
   display: flex;
   width: fit-content;
@@ -32,7 +24,6 @@ html[dir='rtl'] .hero-app {
   padding: 0.4rem 0.45rem 0.4rem 0.95rem;
 }
 
-/* Inverted chip: dark with light logos, light with dark ones in dark mode. */
 .hero-app-logos {
   display: inline-flex;
   align-items: center;
@@ -73,7 +64,6 @@ html[dir='rtl'] .hero-app-arrow {
   transform: scale(0.98);
 }
 
-/* --- Section ------------------------------------------------------------- */
 .app-promo {
   padding: 0 0 1rem;
 }
@@ -92,10 +82,8 @@ html[dir='rtl'] .hero-app-arrow {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: 3rem;
-  /* Same edges as the quick-info bar above it. */
   width: calc(min(1200px, 100%) - 2 * var(--gutter));
   margin: 0 auto;
-  /* The hand runs past the bottom padding (see .app-promo-visual). */
   --app-pad-bottom: clamp(2rem, 5vw, 4.5rem);
   padding: clamp(2rem, 5vw, 4.5rem);
   padding-bottom: var(--app-pad-bottom);
@@ -114,7 +102,6 @@ html[dir='rtl'] .hero-app-arrow {
     0 40px 80px -40px rgba(0, 0, 0, 0.9);
 }
 
-/* A faint line grid that fades out towards the edges. Decoration only. */
 .app-promo-panel::before {
   content: '';
   position: absolute;
@@ -128,7 +115,6 @@ html[dir='rtl'] .hero-app-arrow {
   pointer-events: none;
 }
 
-/* --- Copy ---------------------------------------------------------------- */
 .app-promo .eyebrow {
   color: var(--app-accent);
 }
@@ -154,7 +140,6 @@ html[dir='rtl'] .app-promo-accent {
   margin-block-end: 0;
 }
 
-/* Its own line, so the break always falls after the comma. */
 .app-promo-accent {
   display: block;
   width: fit-content;
@@ -185,8 +170,6 @@ html[dir='rtl'] .app-promo-accent {
   gap: 1rem;
 }
 
-/* Same tile as the Services cards' .service-icon, in its dark-theme colours
-   (the panel is dark in both themes). */
 .app-feature-icon {
   display: grid;
   place-items: center;
@@ -213,7 +196,6 @@ html[dir='rtl'] .app-promo-accent {
   color: var(--app-faint);
 }
 
-/* --- Store badges -------------------------------------------------------- */
 .app-cta {
   display: flex;
   align-items: center;
@@ -227,7 +209,6 @@ html[dir='rtl'] .app-promo-accent {
   gap: 0.85rem;
 }
 
-/* Black, like the official badges, with the official wording. */
 .store-badge {
   position: relative;
   display: inline-flex;
@@ -287,7 +268,6 @@ a.store-badge:active {
   transform: scale(0.98);
 }
 
-/* --- QR (big screens, once a store is live) ------------------------------ */
 .app-qr {
   display: flex;
   align-items: center;
@@ -320,7 +300,6 @@ a.store-badge:active {
   color: var(--app-faint);
 }
 
-/* A phone can't scan its own screen. */
 @media (max-width: 900px), (hover: none) and (pointer: coarse) {
   .app-qr {
     display: none;
@@ -333,10 +312,6 @@ a.store-badge:active {
   color: var(--app-faint);
 }
 
-/* --- Visual: the hand holding the phone ---------------------------------- */
-/* Sits on the bottom of the panel and runs out past its edge (the panel
-   clips it), so the wrist is never seen to end - even at the top of the
-   float. --hand-bleed is how far below the panel the image reaches. */
 .app-promo-visual {
   --hand-bleed: 70px;
   position: relative;
@@ -347,7 +322,6 @@ a.store-badge:active {
   margin-bottom: calc(-1 * var(--app-pad-bottom) - var(--hand-bleed));
 }
 
-/* Rings and glow, centred on the phone's screen (about 40% down the image). */
 .app-orbit {
   position: absolute;
   z-index: -1;
@@ -382,16 +356,13 @@ a.store-badge:active {
 .app-hand {
   position: relative;
   width: min(100%, 430px);
-  /* The photo's own proportions (791 x 1336 after trimming). */
   aspect-ratio: 791 / 1336;
 }
 
-/* What floats: the hand, the phone and its screen move as one. */
 .app-hand-float {
   position: absolute;
   inset: 0;
   transform-origin: 50% 100%;
-  /* Its own GPU layer, so the float never repaints the photo. */
   will-change: transform;
 }
 
@@ -401,9 +372,6 @@ a.store-badge:active {
   height: 100%;
 }
 
-/* The phone's display, laid exactly over the photo's black screen. All
-   numbers are shares of the image, measured from it, so it stays aligned
-   at every size. */
 .app-hand-screen {
   position: absolute;
   left: 26.549%;
@@ -414,7 +382,6 @@ a.store-badge:active {
   border-radius: 14.103% / 6.445%;
   background-color: #000;
   color: #fff;
-  /* Contents are sized in cqw - shares of the screen width. */
   container-type: inline-size;
   font-family: var(--font-sans);
   text-align: center;
@@ -425,9 +392,6 @@ a.store-badge:active {
   letter-spacing: normal;
 }
 
-/* The app's welcome screen: the wet-road photo under a 35% black scrim
-   (WelcomeBackground in the app), slightly darker at the top for the
-   status bar. */
 .app-hand-photo {
   position: absolute;
   inset: 0;
@@ -436,8 +400,6 @@ a.store-badge:active {
   object-fit: cover;
 }
 
-/* Plus a soft dark pool behind the logo, so it reads cleanly over the
-   busy middle of the photo. */
 .app-hand-scrim {
   position: absolute;
   inset: 0;
@@ -467,7 +429,6 @@ a.store-badge:active {
   gap: 1.6cqw;
 }
 
-/* Four signal bars, drawn with gradients. */
 .app-hand-signal {
   width: 5.2cqw;
   height: 3.4cqw;
@@ -495,9 +456,6 @@ a.store-badge:active {
   background-color: #fff;
 }
 
-/* Logo, "Premium Quality" and the line under it, at the app's sizes (the
-   logo 78% of the width), centred a touch above the middle like the app's
-   splash, so the logo is the first thing seen. */
 .app-hand-welcome {
   position: absolute;
   top: 47%;
@@ -531,9 +489,6 @@ a.store-badge:active {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* An iOS notification banner, just under the island, at iOS proportions:
-   frosted dark glass, the app icon, and a two-line message. It drops in,
-   waits and slides away (under Motion); without motion it simply stays. */
 .app-hand-notif {
   position: absolute;
   z-index: 1;
@@ -595,7 +550,6 @@ a.store-badge:active {
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* The photo's own island, drawn back on top of the new screen. */
 .app-hand-island {
   position: absolute;
   z-index: 3;
@@ -607,7 +561,6 @@ a.store-badge:active {
   background: radial-gradient(circle at 84% 50%, #1c2c4f 0 7%, #0a101d 12%, #000 18%);
 }
 
-/* iOS's home bar along the bottom edge, as on a real screenshot. */
 .app-hand-home-bar {
   position: absolute;
   z-index: 3;
@@ -620,8 +573,6 @@ a.store-badge:active {
   background-color: rgba(255, 255, 255, 0.85);
 }
 
-/* Glass: a soft fixed reflection, plus a highlight that sweeps across now
-   and then (under Motion). */
 .app-hand-glare {
   position: absolute;
   z-index: 2;
@@ -638,9 +589,7 @@ a.store-badge:active {
   translate: -70% 0;
 }
 
-/* --- Motion -------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* The hand rises and settles, with a hint of sway from the wrist. */
   .app-hand-float {
     animation: app-hand-float 6s ease-in-out infinite;
   }
@@ -668,7 +617,6 @@ a.store-badge:active {
   }
 }
 
-/* Hidden above the screen → drops in → stays ~5s → slides back up. */
 @keyframes app-notif-drop {
   0%,
   6% {
@@ -697,7 +645,6 @@ a.store-badge:active {
   }
 }
 
-/* --- Smaller screens ----------------------------------------------------- */
 @media (max-width: 1100px) {
   .app-features {
     grid-template-columns: 1fr;
@@ -736,7 +683,6 @@ a.store-badge:active {
     margin: 1.75rem 0 2rem;
   }
 
-  /* Badges share the row, or each take a full row on narrow phones. */
   .store-badges {
     width: 100%;
   }
