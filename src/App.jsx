@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, Fragment } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, useSyncExternalStore, Fragment } from 'react'
 import { flushSync } from 'react-dom'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
@@ -26,6 +26,7 @@ import {
   HandCoins,
   Menu,
   X,
+  Plus,
 } from 'lucide-react'
 import './App.css'
 import { AppPromo, HeroAppLink } from './AppPromo.jsx'
@@ -78,10 +79,7 @@ const HOME_URL = import.meta.env.BASE_URL
 const ABOUT_URL = `${HOME_URL}about/`
 const PRIVACY_URL = `${HOME_URL}privacy/`
 const TERMS_URL = `${HOME_URL}terms/`
-const IS_ABOUT = /\/about(\/|\/index\.html)?$/.test(window.location.pathname)
-const IS_PRIVACY = /\/privacy(\/|\/index\.html)?$/.test(window.location.pathname)
-const IS_TERMS = /\/terms(\/|\/index\.html)?$/.test(window.location.pathname)
-const IS_SUBPAGE = IS_ABOUT || IS_PRIVACY || IS_TERMS
+const isPage = (path, name) => new RegExp(`/${name}(/|/index\\.html)?$`).test(path)
 
 const FacebookLogo = ({ size = 40 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -184,6 +182,18 @@ const translations = {
     customerReviews: 'Customer Reviews',
     reviewsDesc: 'What our customers say on Google',
     seeAllReviews: 'Read all our reviews on Google →',
+    faqEyebrow: 'FAQ',
+    faqTitle: 'Common questions',
+    faqDesc: 'Quick answers before you call',
+    faqs: [
+      { q: 'Are you open at night?', a: 'Yes. We are open 24 hours a day, 7 days a week, every day of the year, including weekends and holidays.' },
+      { q: 'I have a flat tyre on the road. Can you come to me?', a: 'Yes. Our SOS roadside service runs 24/7. Call or WhatsApp us on {phone} and we will come to you in Amchit, Jbeil (Byblos), Batroun and the surrounding area.' },
+      { q: 'Where is the shop?', a: 'On the Jbeil highway in Amchit, Lebanon, facing McDonald\'s.' },
+      { q: 'Do you have tyres for trucks?', a: 'Yes. We sell tyres and rims for cars and trucks, new and used, in many sizes and brands.' },
+      { q: 'Do you sell car batteries and engine oil?', a: 'Yes. Along with tyres and rims, we sell car batteries and engine oil.' },
+      { q: 'Do you do wheel alignment and rim repairs?', a: 'Yes. Wheel alignment, puncture repairs, tyre rotation, and rim straightening, welding and refinishing are all done in our workshop.' },
+      { q: 'Do I need an appointment?', a: 'No. Just drive in at any hour, or call or WhatsApp us on {phone} before you come.' },
+    ],
     getInTouch: 'Get in Touch',
     helpDesc: 'We\'re here to help 24/7',
     phoneLabel: 'Phone',
@@ -402,6 +412,18 @@ const translations = {
     customerReviews: 'تقييمات العملاء',
     reviewsDesc: 'ما يقوله عملاؤنا على جوجل',
     seeAllReviews: '← اقرأ كل التقييمات على جوجل',
+    faqEyebrow: 'أسئلة شائعة',
+    faqTitle: 'أسئلة يطرحها الزبائن',
+    faqDesc: 'إجابات سريعة قبل أن تتصل',
+    faqs: [
+      { q: 'هل أنتم مفتوحون في الليل؟', a: 'نعم. نحن مفتوحون 24 ساعة في اليوم، 7 أيام في الأسبوع، كل أيام السنة، بما في ذلك العطل والأعياد.' },
+      { q: 'عندي إطار مثقوب على الطريق. هل تأتون إليّ؟', a: 'نعم. خدمة الطوارئ على الطريق تعمل 24/7. اتصل بنا أو راسلنا على واتس أب على {phone} ونأتي إليك في عمشيت وجبيل والبترون والمناطق المجاورة.' },
+      { q: 'أين يقع المحل؟', a: 'على أوتوستراد جبيل في عمشيت، لبنان، مقابل ماكدونالدز.' },
+      { q: 'هل عندكم إطارات للشاحنات؟', a: 'نعم. نبيع إطارات وجنوط للسيارات والشاحنات، جديدة ومستعملة، بقياسات وماركات كثيرة.' },
+      { q: 'هل تبيعون بطاريات وزيوت للسيارات؟', a: 'نعم. إلى جانب الإطارات والجنوط، نبيع بطاريات السيارات وزيوت المحركات.' },
+      { q: 'هل تقومون بضبط العجلات وإصلاح الجنوط؟', a: 'نعم. ضبط العجلات، وتصليح ثقوب الإطارات، وتدوير الإطارات، وتقويم الجنوط ولحامها وإعادة طلائها، كلها تتم في ورشتنا.' },
+      { q: 'هل أحتاج إلى موعد مسبق؟', a: 'لا. تعال في أي ساعة، أو اتصل بنا أو راسلنا على واتس أب على {phone} قبل أن تأتي.' },
+    ],
     getInTouch: 'تواصل معنا',
     helpDesc: 'نحن هنا لمساعدتك 24/7',
     phoneLabel: 'الهاتف',
@@ -750,7 +772,10 @@ function useScrollReveal() {
 
 const SECTION_IDS = ['services', 'how-it-works', 'gallery', 'testimonials', 'contact', 'social']
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const noSubscribe = () => () => {}
 
 let currentTransition = null
 
@@ -808,7 +833,11 @@ function ScrollLitText({ text, className }) {
 
 function CountUp({ to, suffix = '', duration = 1600 }) {
   const ref = useRef(null)
-  const [value, setValue] = useState(() => (prefersReducedMotion() ? to : 0))
+  // The pre-built page carries the real number. In the browser it waits at 0 for the count-up,
+  // unless motion is reduced.
+  const resting = useSyncExternalStore(noSubscribe, () => (prefersReducedMotion() ? to : 0), () => to)
+  const [counted, setValue] = useState(null)
+  const value = counted ?? resting
 
   useEffect(() => {
     if (prefersReducedMotion()) return
@@ -1168,11 +1197,15 @@ function TermsPage({ t }) {
   )
 }
 
-function App() {
+function App({ path = window.location.pathname }) {
+  const IS_ABOUT = isPage(path, 'about')
+  const IS_PRIVACY = isPage(path, 'privacy')
+  const IS_TERMS = isPage(path, 'terms')
+  const IS_SUBPAGE = IS_ABOUT || IS_PRIVACY || IS_TERMS
   const [darkMode, setDarkMode] = useState(() => {
     const saved = readPref('zt-theme')
     if (saved) return saved === 'dark'
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
+    return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
   })
   const [scrolled, setScrolled] = useState(false)
   const [language, setLanguage] = useState(() => (readPref('zt-lang') === 'ar' ? 'ar' : 'en'))
@@ -1234,7 +1267,7 @@ function App() {
   useEffect(() => {
     if (IS_ABOUT || !window.location.hash) return
     document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView()
-  }, [])
+  }, [IS_ABOUT])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -1530,6 +1563,31 @@ function App() {
                 {t.seeAllReviews}
               </a>
             </p>
+          </section>
+          <section id="faq" className="faq">
+            <div className="section-header" data-reveal>
+              <span className="eyebrow">{t.faqEyebrow}</span>
+              <h2>{t.faqTitle}</h2>
+              <p>{t.faqDesc}</p>
+            </div>
+            <div className="faq-list">
+              {t.faqs.map(({ q, a }) => (
+                <details className="faq-item" key={q} data-reveal>
+                  <summary>
+                    <span>{q}</span>
+                    <Plus size={20} className="faq-icon" aria-hidden="true" />
+                  </summary>
+                  <p>
+                    {a.split('{phone}').map((part, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && <a href={`tel:+${PHONE.e164}`} dir="ltr">{PHONE.intl}</a>}
+                        {part}
+                      </Fragment>
+                    ))}
+                  </p>
+                </details>
+              ))}
+            </div>
           </section>
           <section id="contact" className="contact">
             <div className="section-header" data-reveal>

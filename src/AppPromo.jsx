@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useSyncExternalStore } from 'react'
 import { ArrowRight, CalendarCheck, Lock, Siren, Truck } from 'lucide-react'
 import { ANY_STORE_LIVE, APP_STORES, storeForDevice } from './appStores.js'
 import handPhone from './assets/hand-phone.webp'
@@ -46,8 +46,18 @@ function StoreBadge({ store, t }) {
   )
 }
 
+const IOS_FIRST = ['ios', 'android']
+const ANDROID_FIRST = ['android', 'ios']
+const noSubscribe = () => () => {}
+
+// The pre-built page has no device, so it lists the App Store first; Android phones then swap the
+// order right after start-up without upsetting hydration.
 function useStoreOrder() {
-  return useMemo(() => (storeForDevice() === 'android' ? ['android', 'ios'] : ['ios', 'android']), [])
+  return useSyncExternalStore(
+    noSubscribe,
+    () => (storeForDevice() === 'android' ? ANDROID_FIRST : IOS_FIRST),
+    () => IOS_FIRST,
+  )
 }
 
 const QR_PATH =

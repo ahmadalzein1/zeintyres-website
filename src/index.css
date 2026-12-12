@@ -18,6 +18,13 @@ body {
   padding: 0;
 }
 
+/* The pre-built HTML is the English, light-theme page. Keep it out of sight for visitors who will
+   get Arabic or the dark theme, until main.jsx has drawn their version. */
+html[lang='ar'] #root[data-prerendered],
+html[data-theme='dark'] #root[data-prerendered] {
+  visibility: hidden;
+}
+
 code {
   font-family: var(--mono);
 }
