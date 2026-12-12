@@ -2114,7 +2114,10 @@ html[dir='rtl'] .faq-list {
 .footer-bottom {
   max-width: calc(1200px - 2 * var(--gutter));
   margin: 0 auto;
-  padding: 1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom));
+  /* The bottom padding keeps the legal links clear of the fixed chat button
+     (public/chat/widget.js: 20px from the bottom, up to 58px tall) once the
+     page is scrolled to the end. */
+  padding: 1.5rem 0 calc(6rem + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.5);
