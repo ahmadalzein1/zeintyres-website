@@ -1,6 +1,6 @@
 export const APP_STORES = {
   ios: {
-    live: false,
+    live: true,
     url: 'https://apps.apple.com/app/id6802574620',
   },
   android: {

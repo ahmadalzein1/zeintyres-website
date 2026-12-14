@@ -25,22 +25,24 @@ const PlayLogo = ({ size = 24, mono = false }) => (
 function StoreBadge({ store, t }) {
   const { live, url } = APP_STORES[store]
   const isApple = store === 'ios'
+  const small = !live ? t.storeSoon : isApple ? t.appStoreSmall : t.playSmall
+  const name = isApple ? 'App Store' : 'Google Play'
   const content = (
     <>
       {isApple ? <AppleLogo size={26} /> : <PlayLogo size={24} />}
       <span className="store-badge-text">
-        <small>{isApple ? t.appStoreSmall : t.playSmall}</small>
-        <strong>{isApple ? 'App Store' : 'Google Play'}</strong>
+        <small>{small}</small>
+        <strong>{name}</strong>
       </span>
     </>
   )
-  const label = `${isApple ? t.appStoreSmall : t.playSmall} ${isApple ? 'App Store' : 'Google Play'}`
+  const label = `${small} ${name}`
   return live ? (
     <a className="store-badge" href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
       {content}
     </a>
   ) : (
-    <span className="store-badge" role="img" aria-label={label}>
+    <span className="store-badge store-badge-soon" role="img" aria-label={label}>
       {content}
     </span>
   )
@@ -173,7 +175,7 @@ export function AppPromo({ t }) {
             {ANY_STORE_LIVE ? <QrCard t={t} /> : null}
           </div>
           <p className="app-note" data-reveal>
-            {t.appFree}
+            {APP_STORES.android.live ? t.appFree : t.appFreeIos}
           </p>
         </div>
 
