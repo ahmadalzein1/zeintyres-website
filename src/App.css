@@ -305,6 +305,10 @@ html[dir="rtl"] .section-header {
 }
 
 .language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   padding: 0.5rem 1rem;
   border-radius: 999px;
   font-size: 0.95rem;
@@ -2596,11 +2600,6 @@ html[dir='rtl'] .scroll-progress {
 :root[data-vt='theme']::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
-}
-
-:root[data-vt='lang']::view-transition-old(root),
-:root[data-vt='lang']::view-transition-new(root) {
-  animation-duration: 0.4s;
 }
 
 @keyframes live-pulse {

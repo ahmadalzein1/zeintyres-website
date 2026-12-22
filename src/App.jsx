@@ -75,10 +75,17 @@ const OWNER = {
   facebook: 'https://www.facebook.com/abdul.karim.a.el.zein',
 }
 
+// Every page has an English address and an Arabic one under /ar/, so search engines index both
+// languages. The address decides the language.
 const HOME_URL = import.meta.env.BASE_URL
-const ABOUT_URL = `${HOME_URL}about/`
-const PRIVACY_URL = `${HOME_URL}privacy/`
-const TERMS_URL = `${HOME_URL}terms/`
+const AR_HOME_URL = `${HOME_URL}ar/`
+const isArabicPath = (path) => path === AR_HOME_URL.slice(0, -1) || path.startsWith(AR_HOME_URL)
+const urlsFor = (language) => {
+  const home = language === 'ar' ? AR_HOME_URL : HOME_URL
+  return { home, about: `${home}about/`, privacy: `${home}privacy/`, terms: `${home}terms/` }
+}
+const otherLanguagePath = (path, language) =>
+  language === 'ar' ? HOME_URL + path.slice(AR_HOME_URL.length) : AR_HOME_URL + path.slice(HOME_URL.length)
 const isPage = (path, name) => new RegExp(`/${name}(/|/index\\.html)?$`).test(path)
 
 const FacebookLogo = ({ size = 40 }) => (
@@ -988,7 +995,7 @@ const initials = (name) =>
 
 const VALUE_ICONS = [ShieldCheck, HandCoins, Clock]
 
-function AboutPage({ t, language, onWhatsApp }) {
+function AboutPage({ t, language, urls, onWhatsApp }) {
   const quote = REVIEWS[0]
 
   return (
@@ -996,7 +1003,7 @@ function AboutPage({ t, language, onWhatsApp }) {
       <section className="about-hero">
         <span className="about-watermark" aria-hidden="true">{OWNER.since}</span>
         <div className="about-hero-text">
-          <a href={HOME_URL} className="about-back">
+          <a href={urls.home} className="about-back">
             <ArrowLeft size={18} aria-hidden="true" />
             {t.backHome}
           </a>
@@ -1095,7 +1102,7 @@ function AboutPage({ t, language, onWhatsApp }) {
         <h2>{t.aboutCtaTitle}</h2>
         <p>{t.location}</p>
         <div className="about-cta-buttons">
-          <a href={`${HOME_URL}#contact`} className="btn btn-light">
+          <a href={`${urls.home}#contact`} className="btn btn-light">
             {t.contactBtn}
             <ArrowRight size={20} className="btn-arrow" aria-hidden="true" />
           </a>
@@ -1109,11 +1116,11 @@ function AboutPage({ t, language, onWhatsApp }) {
   )
 }
 
-function PrivacyPage({ t }) {
+function PrivacyPage({ t, urls }) {
   const p = t.privacy
   return (
     <main className="privacy-page">
-      <a href={HOME_URL} className="privacy-back">
+      <a href={urls.home} className="privacy-back">
         <ArrowLeft size={18} aria-hidden="true" />
         {t.backHome}
       </a>
@@ -1161,11 +1168,11 @@ function PrivacyPage({ t }) {
   )
 }
 
-function TermsPage({ t }) {
+function TermsPage({ t, urls }) {
   const p = t.terms
   return (
     <main className="privacy-page">
-      <a href={HOME_URL} className="privacy-back">
+      <a href={urls.home} className="privacy-back">
         <ArrowLeft size={18} aria-hidden="true" />
         {t.backHome}
       </a>
@@ -1214,7 +1221,9 @@ function App({ path = window.location.pathname }) {
     return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
   })
   const [scrolled, setScrolled] = useState(false)
-  const [language, setLanguage] = useState(() => (readPref('zt-lang') === 'ar' ? 'ar' : 'en'))
+  const language = isArabicPath(path) ? 'ar' : 'en'
+  const otherLanguage = language === 'ar' ? 'en' : 'ar'
+  const urls = urlsFor(language)
   const [menuOpen, setMenuOpen] = useState(false)
   const t = translations[language]
   const activeSection = useActiveSection(SECTION_IDS)
@@ -1236,26 +1245,20 @@ function App({ path = window.location.pathname }) {
     })
   }
 
-  const toggleLanguage = () => {
-    const next = language === 'en' ? 'ar' : 'en'
-    writePref('zt-lang', next)
-    withViewTransition('lang', () => setLanguage(next))
-  }
-
-  const homeHref = IS_SUBPAGE ? HOME_URL : '#top'
+  const homeHref = IS_SUBPAGE ? urls.home : '#top'
   const navItems = [
     { href: homeHref, label: t.home },
-    { href: ABOUT_URL, label: t.about },
-    { href: `${HOME_URL}#services`, label: t.services },
-    { href: `${HOME_URL}#gallery`, label: t.gallery },
-    { href: `${HOME_URL}#testimonials`, label: t.reviews },
-    { href: `${HOME_URL}#contact`, label: t.contact },
-    { href: `${HOME_URL}#social`, label: t.followUs },
+    { href: urls.about, label: t.about },
+    { href: `${urls.home}#services`, label: t.services },
+    { href: `${urls.home}#gallery`, label: t.gallery },
+    { href: `${urls.home}#testimonials`, label: t.reviews },
+    { href: `${urls.home}#contact`, label: t.contact },
+    { href: `${urls.home}#social`, label: t.followUs },
   ]
   const isActive = (href) => {
-    if (IS_ABOUT) return href === ABOUT_URL
+    if (IS_ABOUT) return href === urls.about
     if (IS_PRIVACY || IS_TERMS) return false
-    return activeSection ? href === `${HOME_URL}#${activeSection}` : href === homeHref
+    return activeSection ? href === `${urls.home}#${activeSection}` : href === homeHref
   }
   const navLinkProps = (href) => ({
     className: isActive(href) ? 'active' : undefined,
@@ -1321,7 +1324,7 @@ function App({ path = window.location.pathname }) {
     <div className="app">
       <header className={`navbar ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
         <div className="navbar-container">
-          <a href={IS_SUBPAGE ? HOME_URL : '#top'} className="logo-section" onClick={() => setMenuOpen(false)}>
+          <a href={homeHref} className="logo-section" onClick={() => setMenuOpen(false)}>
             <img src={darkMode ? logoDark : logoLight} alt="Zein Tyres Logo" className="logo" />
             <h1 className="brand-name">Zein Tyres</h1>
           </a>
@@ -1333,12 +1336,17 @@ function App({ path = window.location.pathname }) {
             ))}
           </nav>
           <div className="navbar-buttons">
-            <button
+            {/* Goes to this page's address in the other language. The choice is remembered, and
+                the English pages send a visitor who chose Arabic to the Arabic address. */}
+            <a
               className="language-toggle"
-              onClick={toggleLanguage}
+              href={otherLanguagePath(path, language)}
+              hrefLang={otherLanguage}
+              lang={otherLanguage}
+              onClick={() => writePref('zt-lang', otherLanguage)}
             >
               {language === 'en' ? 'العربية' : 'EN'}
-            </button>
+            </a>
             <button
               className="theme-toggle"
               onClick={toggleTheme}
@@ -1381,11 +1389,11 @@ function App({ path = window.location.pathname }) {
       )}
 
       {IS_ABOUT ? (
-        <AboutPage t={t} language={language} onWhatsApp={handleWhatsApp} />
+        <AboutPage t={t} language={language} urls={urls} onWhatsApp={handleWhatsApp} />
       ) : IS_PRIVACY ? (
-        <PrivacyPage t={t} />
+        <PrivacyPage t={t} urls={urls} />
       ) : IS_TERMS ? (
-        <TermsPage t={t} />
+        <TermsPage t={t} urls={urls} />
       ) : (
         <>
           <section className="hero">
@@ -1712,9 +1720,9 @@ function App({ path = window.location.pathname }) {
         <div className="footer-bottom">
           <p>{t.copyright}</p>
           <p>
-            <a href={TERMS_URL}>{t.termsLink}</a>
+            <a href={urls.terms}>{t.termsLink}</a>
             {' · '}
-            <a href={PRIVACY_URL}>{t.privacyLink}</a>
+            <a href={urls.privacy}>{t.privacyLink}</a>
           </p>
         </div>
       </footer>

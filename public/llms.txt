@@ -46,7 +46,8 @@ The Zein Tyres app is free for iPhone on the App Store: https://apps.apple.com/l
 
 ## Pages
 
-- [Home](https://www.zeintyres.com/): services, how it works, customer reviews, FAQ and contact details, in English and Arabic
+- [Home](https://www.zeintyres.com/): services, how it works, customer reviews, FAQ and contact details
+- [الصفحة الرئيسية بالعربية](https://www.zeintyres.com/ar/): the same page in Arabic
 - [About the owner](https://www.zeintyres.com/about/): Abdul Karim Al Zein and how he runs the shop
 - [Google reviews](https://www.google.com/maps?cid=17945674084077065066): customer reviews and ratings
 

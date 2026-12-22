@@ -9,6 +9,10 @@ const PAGES = {
   '/about/': 'about/index.html',
   '/privacy/': 'privacy/index.html',
   '/terms/': 'terms/index.html',
+  '/ar/': 'ar/index.html',
+  '/ar/about/': 'ar/about/index.html',
+  '/ar/privacy/': 'ar/privacy/index.html',
+  '/ar/terms/': 'ar/terms/index.html',
 }
 const EMPTY_ROOT = '<div id="root"></div>'
 // React opens its output with <link rel="preload"> tags for the images it saw. They belong in
