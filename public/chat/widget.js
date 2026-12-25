@@ -10,7 +10,7 @@
   var script = document.currentScript;
   var API = "https://crxnpowkpsdejhfacsew.supabase.co/functions/v1/chatbot";
   var ACCENT = (script && script.getAttribute("data-color")) || "#dc143c";
-  var PHONE = "03010150";
+  var PHONE = "70428165";
   var STORE = "zein-chat-v1";
   var TEASER = "zein-chat-teaser";
 
